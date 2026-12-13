@@ -5,7 +5,7 @@
 // El resto de archivos se sirve de la copia y se pone al día por detrás.
 // Al publicar una versión nueva se cambia VERSION para renovar la copia.
 
-const VERSION = 'mis-recetas-v1.0.0';
+const VERSION = 'mis-recetas-v1.1.0';
 const ARCHIVOS = [
   './', 'index.html', 'css/estilo.css', 'js/app.js', 'datos/recetas.json',
   'favicon.svg', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png',

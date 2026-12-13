@@ -2,6 +2,7 @@
 titulo: Empanadillas de atún, tomate, huevo y aceitunas
 tipo:
   - Otros
+para: 32 empanadillas
 creada: 2026-08-09
 modificada: 2026-08-09
 ---

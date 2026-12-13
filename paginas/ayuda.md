@@ -16,6 +16,7 @@ Dile al asistente la receta tal como la tengas (copiada de una web, dictada o es
     - `titulo`: el nombre que se verá.
     - `comida`: uno o varios de Primeros platos, Segundos platos, Merienda-cena y Postres. Cada uno en su línea, empezando por dos espacios y un guion. Se puede quitar si no encaja en ninguno.
     - `tipo`: uno o varios de los que salen en «Filtros», como Huevos, Pasta o Pescado. Si pones uno nuevo, se añade solo a los filtros.
+    - `para`: para cuántos es, con un número y una palabra: `4 personas`, `32 empanadillas`. Sirve para poder cambiar el número de personas en la web. Si no se pone, la web solo deja multiplicar las cantidades.
     - `creada` y `modificada`: la fecha, como año-mes-día.
 4. Pulsa **Commit changes** y, en la ventana que se abre, otra vez **Commit changes**.
 
@@ -26,6 +27,7 @@ Es texto normal con unas pocas marcas:
 - `## Ingredientes` hace un apartado. Si su título dice «Ingredientes», en la web se podrán tachar al tocarlos.
 - Una línea que empieza por `- ` es un elemento de una lista; una que empieza por `1. `, `2. `… es un paso numerado, que en la web se podrá marcar como hecho.
 - `**así**` pone el texto en **negrita**, y `*así*`, en *cursiva*.
+- Las cantidades de los ingredientes, mejor con cifras (`2 cebollas`, `½ cucharadita`): son las que cambian al elegir otro número de personas.
 
 ## Cambiar una receta que ya está
 

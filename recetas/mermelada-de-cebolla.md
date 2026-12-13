@@ -2,6 +2,7 @@
 titulo: Mermelada de cebolla
 tipo:
   - Acompañamientos, salsas y guarniciones
+para: 2 personas
 creada: 2022-07-23
 modificada: 2022-08-08
 ---

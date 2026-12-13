@@ -16,11 +16,15 @@ comida:
   - Primeros platos
 tipo:
   - Huevos
+para: 4 personas
 creada: AAAA-MM-DD
 modificada: AAAA-MM-DD
 ---
 ```
 
+- `para`: para cuántos es, un número y una palabra («4 personas», «32
+  empanadillas»). Con él, la web deja cambiar el número de personas; sin él,
+  solo multiplicar. Ponlo siempre que la receta lo diga.
 - `comida` y `tipo`, de las de `categorias.json`; una nueva solo si no encaja
   ninguna, y entonces se añade también allí. Pueden faltar.
 - El cuerpo, con los apartados de siempre: `## Ingredientes para N personas`

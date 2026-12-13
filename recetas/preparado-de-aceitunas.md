@@ -43,9 +43,8 @@ modificada: 2024-10-19
 
 - **10 kg de aceitunas**.
 - **Cantidad de agua mineral variable según el proceso**:
-  ** **Aproximadamente 40-45 litros** para el proceso de quitar el amargor durante 15 días, cambiando el agua cada 2 días.
-  ** **10 litros** para la salmuera de curado (cambiando cada 3 días durante 7 días) y **5 litros** para la salmuera de conservación.
-
+    - **Aproximadamente 40-45 litros** para el proceso de quitar el amargor durante 15 días, cambiando el agua cada 2 días.
+    - **10 litros** para la salmuera de curado (cambiando cada 3 días durante 7 días) y **5 litros** para la salmuera de conservación.
 - **350 g de sal no yodada** (salmuera de curado al 7 %).
 - **10 g de ácido cítrico** para la salmuera de curado.
 - **750 g de sal no yodada** (salmuera de conservación al 15 %).

@@ -2,6 +2,7 @@
 titulo: Trucha al horno
 tipo:
   - Pescado
+para: 4 personas
 creada: 2026-07-30
 modificada: 2026-07-30
 ---

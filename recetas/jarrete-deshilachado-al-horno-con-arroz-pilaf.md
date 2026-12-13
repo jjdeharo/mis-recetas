@@ -2,6 +2,7 @@
 titulo: Jarrete deshilachado al horno con arroz pilaf
 tipo:
   - Carnes
+para: 7 personas
 creada: 2026-05-03
 modificada: 2026-05-03
 ---

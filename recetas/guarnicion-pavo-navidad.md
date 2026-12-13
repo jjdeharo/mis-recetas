@@ -2,26 +2,25 @@
 titulo: Guarnición pavo navidad
 tipo:
   - Acompañamientos, salsas y guarniciones
+para: 7 personas
 creada: 2023-12-25
 modificada: 2023-12-25
 ---
 
 Para preparar la guarnición para un pavo que ya está relleno de 3 kg (ideal para 7 personas), sigue estas indicaciones:
 
-Ingredientes:
+## Ingredientes
 
 - Frutas desecadas variadas (300 g o más de cada tipo):
-
-  ** Orejones
-  ** Dátiles deshuesados
-
-  ** Ciruelas deshuesadas
+    - Orejones
+    - Dátiles deshuesados
+    - Ciruelas deshuesadas
 - Piñones (en abundancia)
 - 4 cebollas grandes
 - Aceite de oliva: 300 ml (aproximadamente un vaso y medio)
 - Medio vaso de Brandy, Jerez o Pedro Ximénez
 
-Instrucciones:
+## Instrucciones
 
 1. Comenzar haciendo un sofrito con las cebollas. Cocinarlas hasta que adquieran un tono amarillento.
 2. Añadir el licor seleccionado y dejar evaporar 5 minutos.

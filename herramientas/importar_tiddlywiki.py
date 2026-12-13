@@ -117,7 +117,7 @@ def convertir(texto, titulo):
             salida.append("#" * (nivel + 1 if nivel == 1 else nivel) + " " + en_linea(contenido))
             salida.append("")
             continue
-        m = re.match(r"^(\*+|#+)\s*(.*)$", bruta)
+        m = re.match(r"^\s*(\*+|#+)\s+(.*)$", bruta)
         if m:
             marcas, contenido = m.groups()
             nivel = len(marcas)

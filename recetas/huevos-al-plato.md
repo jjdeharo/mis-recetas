@@ -4,6 +4,7 @@ comida:
   - Primeros platos
 tipo:
   - Huevos
+para: 3 personas
 creada: 2022-07-23
 modificada: 2022-08-08
 ---

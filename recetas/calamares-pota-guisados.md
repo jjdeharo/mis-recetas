@@ -4,6 +4,7 @@ comida:
   - Segundos platos
 tipo:
   - Pescado
+para: 6 personas
 creada: 2026-09-13
 modificada: 2026-09-14
 ---

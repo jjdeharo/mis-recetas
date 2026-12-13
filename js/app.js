@@ -156,6 +156,10 @@ function leerDireccion() {
     q: parametros.get('q') || '',
     comida: separar('comida'),
     tipo: separar('tipo'),
+    // En una receta: para cuántas personas (para=4) o por cuánto se
+    // multiplica (por=2) si la receta no dice para cuántos es.
+    para: Number(parametros.get('para')) || null,
+    por: Number(parametros.get('por')) || null,
   };
 }
 
@@ -577,6 +581,7 @@ function pintarReceta(id) {
   </article>`;
 
   prepararCuerpo($('.receta-cuerpo'));
+  prepararPorciones(receta, $('.receta-cuerpo'), leerDireccion());
   aplicarLetra();
   scrollTo(0, 0);
 
@@ -590,6 +595,274 @@ function pintarNoEncontrada() {
   document.title = 'No encontrada · Mis recetas';
   $('#contenido').innerHTML = `<section class="pagina"><h1>No encuentro esa receta</h1>
     <div class="receta-cuerpo"><p>Puede que haya cambiado de nombre. <a href="#/">Vuelve a la lista</a> y búscala.</p></div></section>`;
+}
+
+/* ---------------- Cambiar el número de personas ---------------- */
+// Recalcula las cantidades de los ingredientes. Solo se tocan los números de
+// los apartados de ingredientes; los pasos conservan los del original y se
+// dice en una nota. Si la receta dice para cuántos es (campo «para»), se
+// elige el número de personas o de piezas; si no, se multiplica (×½, ×2…).
+
+const MULTIPLICADORES = [0.5, 1, 1.5, 2, 2.5, 3, 4];
+// Números que no son cantidades: porcentajes, temperaturas, tiempos y algún
+// nombre de producto («queso rallado 4 quesos»).
+const NO_ES_CANTIDAD = /^\s*(?:%|º|°|d[ií]as?\b|horas?\b|h\b|minutos?\b|min\b|segundos?\b|quesos\b)/i;
+const ANTES_NO_ES_CANTIDAD = /(?:potencia|programa|tipo|n[º°])\s*$/i;
+const UNIDAD_PESO = /^\s*(?:g|gr|grs|gramos?|mg|dl|cl|ml)\b/i;
+const UNIDAD_GRANDE = /^\s*(?:kg|kilos?|l|litros?)\b/i;
+const FRACCIONES = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+
+const porciones = { receta: null, cuerpo: null, modo: null, base: 1, valor: 1 };
+
+function leerNumero(texto) {
+  if (FRACCIONES[texto]) return FRACCIONES[texto];
+  if (texto.includes('/')) {
+    const [a, b] = texto.split('/').map(Number);
+    return b ? a / b : a;
+  }
+  return Number(texto.replace(',', '.'));
+}
+
+// Redondea a lo que se puede medir en una cocina: gramos y mililitros de 5 en
+// 5 o de 10 en 10; lo demás (huevos, cucharadas), en cuartos.
+function formatearCantidad(valor, esPeso) {
+  // Kilos y litros: con un decimal por debajo de 10 (0,7 kg), de medio en
+  // medio por encima.
+  if (esPeso === 'grande') {
+    const r = valor >= 10 ? Math.round(valor * 2) / 2 : Math.round(valor * 10) / 10;
+    return String(r || 0.1).replace('.', ',');
+  }
+  if (esPeso) {
+    const r = valor >= 1000 ? Math.round(valor / 10) * 10 : valor >= 100 ? Math.round(valor / 5) * 5 : valor >= 10 ? Math.round(valor) : Math.round(valor * 2) / 2;
+    return String(r).replace('.', ',');
+  }
+  const cuartos = Math.max(1, Math.round(valor * 4));
+  const entero = Math.floor(cuartos / 4);
+  const fraccion = ['', '¼', '½', '¾'][cuartos % 4];
+  return entero ? `${entero}${fraccion}` : fraccion;
+}
+
+function formatearFactor(factor) {
+  return `×${formatearCantidad(factor, false)}`;
+}
+
+// Separa cada número de los ingredientes en su propio elemento, para poder
+// cambiarlo sin tocar el resto del texto.
+function marcarCantidades(li) {
+  if (/\bpor persona\b|\/\s*persona/i.test(li.textContent)) return;
+  const textos = [];
+  const recorrido = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+  while (recorrido.nextNode()) textos.push(recorrido.currentNode);
+  let alguno = false;
+  for (const nodo of textos) {
+    const texto = nodo.textContent;
+    const patron = /(\d+(?:[.,]\d+)?(?:\/\d+)?|[½¼¾⅓⅔])/g;
+    const trozos = document.createDocumentFragment();
+    let ultimo = 0;
+    let cambiado = false;
+    for (let m; (m = patron.exec(texto));) {
+      const antes = texto.slice(0, m.index);
+      const despues = texto.slice(m.index + m[0].length);
+      if (NO_ES_CANTIDAD.test(despues) || ANTES_NO_ES_CANTIDAD.test(antes)) continue;
+      trozos.append(texto.slice(ultimo, m.index));
+      const cantidad = document.createElement('span');
+      cantidad.className = 'cantidad';
+      cantidad.dataset.original = m[0];
+      cantidad.dataset.valor = leerNumero(m[0]);
+      if (UNIDAD_PESO.test(despues)) cantidad.dataset.peso = 'pequeña';
+      else if (UNIDAD_GRANDE.test(despues)) cantidad.dataset.peso = 'grande';
+      cantidad.textContent = m[0];
+      trozos.append(cantidad);
+      ultimo = m.index + m[0].length;
+      cambiado = true;
+    }
+    if (cambiado) {
+      trozos.append(texto.slice(ultimo));
+      nodo.replaceWith(trozos);
+      alguno = true;
+    }
+  }
+  // «Medio vaso», «media cucharadita»: se pueden pasar a número.
+  // «Una berenjena»: se le añade el multiplicador al final.
+  if (!alguno) {
+    const primero = [...li.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    const inicio = primero && primero.textContent.match(/^(\s*)(medio|media|un|una|uno)\b/i);
+    if (inicio) {
+      if (/^medi/i.test(inicio[2])) {
+        const cantidad = document.createElement('span');
+        cantidad.className = 'cantidad';
+        cantidad.dataset.original = inicio[2];
+        cantidad.dataset.valor = '0.5';
+        cantidad.textContent = inicio[2];
+        primero.textContent = primero.textContent.slice(inicio[0].length);
+        li.insertBefore(cantidad, primero);
+        li.insertBefore(document.createTextNode(inicio[1]), cantidad);
+      } else {
+        const marca = document.createElement('span');
+        marca.className = 'multiplicado';
+        marca.hidden = true;
+        const lista = $(':scope > ul, :scope > ol', li);
+        if (lista) li.insertBefore(marca, lista); else li.append(marca);
+      }
+    }
+  }
+}
+
+// Las menciones al número de personas fuera de los ingredientes («para 3
+// personas», «Raciones: 6») cambian también.
+function marcarMenciones(cuerpo, base) {
+  const unidad = base.unidad.replace(/(es|s)$/i, '');
+  const patron = new RegExp(`(^|\\D)(${base.n})(\\s+(?:${unidad}\\w*))`, 'i');
+  const recorrido = document.createTreeWalker(cuerpo, NodeFilter.SHOW_TEXT);
+  const textos = [];
+  while (recorrido.nextNode()) {
+    const nodo = recorrido.currentNode;
+    if (nodo.parentElement.closest('li.ingrediente, ol.pasos, .cantidad')) continue;
+    textos.push(nodo);
+  }
+  for (const nodo of textos) {
+    const texto = nodo.textContent;
+    let m = texto.match(patron);
+    let posicion = m ? m.index + m[1].length : -1;
+    // «Raciones: 6», con «Raciones:» en negrita delante.
+    if (!m) {
+      const previo = nodo.previousSibling;
+      const r = texto.match(/^(\s*)(\d+)\b/);
+      if (r && Number(r[2]) === base.n && previo && /raciones?:?\s*$/i.test(previo.textContent)) {
+        m = r;
+        posicion = r[1].length;
+      }
+    }
+    if (!m || posicion < 0) continue;
+    // El número y la palabra que lo sigue van juntos, para que concuerden
+    // («1 persona», «4 personas»).
+    const original = m[3] ? `${m[2]}${m[3]}` : m[2];
+    const cantidad = document.createElement('span');
+    cantidad.className = 'cantidad mencion';
+    if (m[3]) cantidad.dataset.palabra = '1';
+    cantidad.dataset.valor = String(base.n);
+    cantidad.dataset.original = original;
+    cantidad.textContent = original;
+    const resto = nodo.splitText(posicion);
+    resto.textContent = resto.textContent.slice(original.length);
+    nodo.after(cantidad);
+  }
+}
+
+function nombreUnidad(unidad, n) {
+  if (n === 1) return unidad === 'raciones' ? 'ración' : unidad.replace(/s$/, '');
+  if (unidad === 'ración') return 'raciones';
+  return /s$/.test(unidad) ? unidad : `${unidad}s`;
+}
+
+function prepararPorciones(receta, cuerpo, direccion) {
+  $$('li.ingrediente', cuerpo).forEach(marcarCantidades);
+  const hayCantidades = $('.cantidad, .multiplicado', cuerpo);
+  if (!hayCantidades) return;
+  if (receta.para) marcarMenciones(cuerpo, receta.para);
+
+  porciones.receta = receta;
+  porciones.cuerpo = cuerpo;
+  porciones.modo = receta.para ? 'para' : 'por';
+  porciones.base = receta.para ? receta.para.n : 1;
+  porciones.valor = receta.para ? (direccion.para || receta.para.n) : (MULTIPLICADORES.includes(direccion.por) ? direccion.por : 1);
+
+  const control = document.createElement('div');
+  control.className = 'porciones';
+  control.innerHTML = `<div class="porciones-fila">
+      <span class="porciones-rotulo">${receta.para ? 'Cantidades para' : 'Cantidades'}</span>
+      <div class="grupo-letra grupo-porciones" role="group" aria-label="${receta.para ? 'Número de personas' : 'Multiplicar las cantidades'}">
+        <button type="button" data-porciones="-1"></button>
+        <button type="button" class="valor-letra porciones-valor" data-porciones="0" data-tip="Vuelve a las cantidades de la receta"></button>
+        <button type="button" data-porciones="1"></button>
+      </div>
+    </div>
+    <p class="porciones-nota" aria-live="polite" hidden></p>`;
+
+  // Junto a los ingredientes: bajo su título si hay un solo apartado; si no,
+  // al principio de la receta.
+  const titulos = $$('h2, h3, h4', cuerpo).filter((h) => /ingredientes|fórmula/i.test(h.textContent));
+  if (titulos.length === 1) {
+    titulos[0].after(control);
+    // Si el título ya dice para cuántos es, el rótulo lo repetiría.
+    if ($('.mencion', titulos[0])) $('.porciones-rotulo', control).remove();
+  } else {
+    const entradilla = $(':scope > .entradilla', cuerpo);
+    if (entradilla) entradilla.after(control); else cuerpo.prepend(control);
+  }
+  actualizarPorciones();
+}
+
+function pasoPorciones() {
+  return porciones.base >= 12 ? Math.round(porciones.base / 4) : 1;
+}
+
+function actualizarPorciones() {
+  const { receta, cuerpo, modo, base, valor } = porciones;
+  const factor = modo === 'para' ? valor / base : valor;
+  const control = $('.porciones', cuerpo);
+  if (!control) return;
+
+  for (const cantidad of $$('.cantidad', cuerpo)) {
+    if (factor === 1) {
+      cantidad.textContent = cantidad.dataset.original;
+    } else if (cantidad.classList.contains('mencion')) {
+      cantidad.textContent = cantidad.dataset.palabra ? `${valor} ${nombreUnidad(receta.para.unidad, valor)}` : String(valor);
+    } else {
+      cantidad.textContent = formatearCantidad(Number(cantidad.dataset.valor) * factor, cantidad.dataset.peso || false);
+    }
+    cantidad.classList.toggle('cambiada', factor !== 1);
+  }
+  for (const marca of $$('.multiplicado', cuerpo)) {
+    marca.hidden = factor === 1;
+    marca.textContent = formatearFactor(factor);
+  }
+
+  const [menos, centro, mas] = $$('.grupo-porciones button', control);
+  if (modo === 'para') {
+    const unidad = receta.para.unidad;
+    centro.textContent = `${valor} ${nombreUnidad(unidad, valor)}`;
+    menos.disabled = valor - pasoPorciones() < 1;
+    menos.setAttribute('aria-label', `Menos ${nombreUnidad(unidad, 2)}`);
+    mas.setAttribute('aria-label', `Más ${nombreUnidad(unidad, 2)}`);
+    menos.dataset.tip = menos.getAttribute('aria-label');
+    mas.dataset.tip = mas.getAttribute('aria-label');
+  } else {
+    centro.textContent = formatearFactor(valor);
+    const i = MULTIPLICADORES.indexOf(valor);
+    menos.disabled = i <= 0;
+    mas.disabled = i >= MULTIPLICADORES.length - 1;
+    menos.setAttribute('aria-label', 'Menos cantidad');
+    mas.setAttribute('aria-label', 'Más cantidad');
+    menos.dataset.tip = 'Menos cantidad';
+    mas.dataset.tip = 'Más cantidad';
+  }
+  menos.innerHTML = '−';
+  mas.innerHTML = '+';
+  centro.disabled = factor === 1;
+  centro.setAttribute('aria-label', factor === 1 ? centro.textContent : `${centro.textContent}. Pulsa para volver a la receta original`);
+
+  const nota = $('.porciones-nota', control);
+  nota.hidden = factor === 1;
+  nota.textContent = modo === 'para'
+    ? `La receta original es para ${base} ${nombreUnidad(receta.para.unidad, base)}. Los pasos conservan sus cantidades.`
+    : 'Cantidades multiplicadas. Los pasos conservan las del original.';
+
+  // El valor elegido va en la dirección: se conserva al recargar y al compartir.
+  const direccion = `#/receta/${receta.id}${factor === 1 ? '' : modo === 'para' ? `?para=${valor}` : `?por=${valor}`}`;
+  if (location.hash !== direccion) history.replaceState(null, '', direccion);
+}
+
+function cambiarPorciones(paso) {
+  if (paso === 0) {
+    porciones.valor = porciones.modo === 'para' ? porciones.base : 1;
+  } else if (porciones.modo === 'para') {
+    porciones.valor = Math.max(1, porciones.valor + paso * pasoPorciones());
+  } else {
+    const i = MULTIPLICADORES.indexOf(porciones.valor);
+    porciones.valor = MULTIPLICADORES[Math.min(MULTIPLICADORES.length - 1, Math.max(0, i + paso))];
+  }
+  actualizarPorciones();
 }
 
 /* ---------------- Acciones de la receta ---------------- */
@@ -635,6 +908,11 @@ $('#contenido').addEventListener('click', async (e) => {
   }
   if (e.target.closest('#btn-pantalla')) {
     encenderPantalla(!estado.pantallaEncendida);
+    return;
+  }
+  const botonPorciones = e.target.closest('[data-porciones]');
+  if (botonPorciones) {
+    cambiarPorciones(Number(botonPorciones.dataset.porciones));
     return;
   }
   const letra = e.target.closest('[data-letra]');

@@ -2,6 +2,7 @@
 titulo: Pan casero (2 barras)
 tipo:
   - Pan
+para: 2 barras
 creada: 2025-04-14
 modificada: 2025-04-14
 ---

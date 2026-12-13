@@ -4,7 +4,7 @@ Recetario casero de Juan José de Haro: <https://jjdeharo.github.io/mis-recetas/
 
 - Buscador por nombre o ingrediente, sin que importen las tildes ni las mayúsculas.
 - Filtros por comida (primeros, segundos, merienda-cena, postres) y por tipo de plato.
-- En cada receta, los ingredientes se tachan y los pasos se marcan como hechos al tocarlos; la pantalla se puede dejar encendida mientras se cocina y la letra se puede agrandar.
+- En cada receta se puede cambiar el número de personas y las cantidades se recalculan; los ingredientes se tachan y los pasos se marcan como hechos al tocarlos; la pantalla se puede dejar encendida mientras se cocina y la letra se puede agrandar.
 - Se puede instalar en el móvil y funciona sin conexión.
 - No recoge ningún dato de quien la visita.
 

@@ -55,6 +55,11 @@ class PruebasConstruir(unittest.TestCase):
         self.assertIn("<ol>", html)
         self.assertIn("<table>", html)
 
+    def test_para_cuantos(self):
+        ruta = construir.RAIZ / "recetas" / "huevos-al-plato.md"
+        receta, _ = construir.leer_receta(ruta)
+        self.assertEqual(receta["para"], {"n": 3, "unidad": "personas"})
+
     def test_todas_las_recetas_son_correctas(self):
         for ruta in sorted((construir.RAIZ / "recetas").glob("*.md")):
             with self.subTest(receta=ruta.name):

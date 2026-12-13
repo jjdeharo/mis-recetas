@@ -4,6 +4,7 @@ comida:
   - Segundos platos
 tipo:
   - Carnes
+para: 4 personas
 creada: 2022-07-15
 modificada: 2022-07-23
 ---

@@ -367,6 +367,23 @@ a.etiqueta:hover { background: var(--acento); border-color: var(--acento); color
 .receta-cuerpo td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tabla-ancha { overflow-x: auto; }
 
+/* Cambiar el número de personas */
+.porciones { margin: .4em 0 .9em; font-size: 1rem; }
+.porciones-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.porciones-rotulo { color: var(--suave); font-size: .92rem; }
+.grupo-porciones { height: 2.5rem; }
+.grupo-porciones button { font-size: 1.15rem; min-width: 2.6rem; }
+.grupo-porciones .porciones-valor { font-size: .95rem; min-width: 7.5rem; font-weight: 600; }
+.grupo-porciones .porciones-valor:disabled { opacity: 1; cursor: default; }
+.porciones-nota { margin: .45rem 0 0 !important; color: var(--suave); font-size: .85rem; line-height: 1.4; }
+.receta-cuerpo .cantidad { transition: background-color var(--medio), color var(--medio); border-radius: 4px; }
+.receta-cuerpo .cantidad.cambiada { background: var(--acento-suave); color: var(--texto); font-weight: 650; padding: 0 .15em; }
+.receta-cuerpo .multiplicado {
+  margin-left: .4em; padding: 0 .4em; border-radius: 999px;
+  background: var(--acento-suave); font-size: .85em; font-weight: 650; white-space: nowrap;
+}
+li.ingrediente.hecho .cantidad.cambiada, li.ingrediente.hecho .multiplicado { background: none; }
+
 /* Ingredientes que se tachan al tocarlos */
 .receta-cuerpo li.ingrediente {
   list-style: none; position: relative; margin-left: -1.4em; padding: .2em 0 .2em 2em;
@@ -516,6 +533,8 @@ li.marcable:has(> .casilla:focus-visible) { outline: 3px solid var(--acento); ou
   .receta-cuerpo { border: 0; padding: 0; box-shadow: none; font-size: 11pt; }
   .receta-cuerpo.con-lateral .lateral { position: static; max-height: none; overflow: visible; border: 1px solid #bbb; }
   .receta-cuerpo li.ingrediente.hecho, .receta-cuerpo li.paso.hecho { opacity: 1; text-decoration: none; color: #000; }
+  .porciones-fila { display: none; }
+  .receta-cuerpo .cantidad.cambiada, .receta-cuerpo .multiplicado { background: none; padding: 0; }
   h1, h2, h3 { break-after: avoid; }
   li, tr { break-inside: avoid; }
   a { color: #000; text-decoration: none; }

@@ -4,6 +4,7 @@ comida:
   - Segundos platos
 tipo:
   - Pasta
+para: 6 raciones
 creada: 2026-10-01
 modificada: 2026-10-01
 ---

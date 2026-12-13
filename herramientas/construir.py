@@ -109,6 +109,12 @@ def leer_receta(ruta):
         datos[campo] = [valor] if isinstance(valor, str) else valor
     for campo in ("creada", "modificada"):
         comprobar_fecha(datos.get(campo, ""), campo, nombre)
+    para = None
+    if datos.get("para"):
+        trozos = re.match(r"^(\d+)\s+(\S.*)$", datos["para"])
+        if not trozos:
+            raise ErrorReceta(f"{nombre}: «para» debe ser un número y una palabra, como «para: 4 personas», no «{datos['para']}»")
+        para = {"n": int(trozos.group(1)), "unidad": trozos.group(2).strip()}
     avisos = [
         f"{nombre}: la categoría «{c}» no está en categorias.json (se mostrará igual, al final)"
         for campo in ("comida", "tipo") for c in datos[campo] if c not in CATEGORIAS[campo]
@@ -119,6 +125,7 @@ def leer_receta(ruta):
         "titulo": datos["titulo"],
         "comida": datos["comida"],
         "tipo": datos["tipo"],
+        "para": para,
         "creada": datos.get("creada", ""),
         "modificada": datos.get("modificada", datos.get("creada", "")),
         "resumen": resumen_ingredientes(html),
