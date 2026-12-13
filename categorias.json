@@ -1,8 +1,46 @@
 {
-  "comida": ["Primeros platos", "Segundos platos", "Merienda-cena", "Postres"],
+  "comida": [
+    "Primeros platos",
+    "Segundos platos",
+    "Merienda-cena",
+    "Postres"
+  ],
   "tipo": [
-    "Acompañamientos, salsas y guarniciones", "Arroz", "Carnes", "Cocas",
-    "Huevos", "Lasañas", "Pan", "Pasta", "Patatas", "Pescado",
-    "Platos fríos", "Purés", "Sopas", "Verduras", "Otros"
-  ]
+    "Acompañamientos, salsas y guarniciones",
+    "Arroz",
+    "Carnes",
+    "Cocas",
+    "Huevos",
+    "Lasañas",
+    "Pan",
+    "Pasta",
+    "Patatas",
+    "Pescado",
+    "Platos fríos",
+    "Purés",
+    "Sopas",
+    "Verduras",
+    "Otros"
+  ],
+  "iconos": {
+    "Primeros platos": "salad",
+    "Segundos platos": "utensils-crossed",
+    "Merienda-cena": "sandwich",
+    "Postres": "cake-slice",
+    "Acompañamientos, salsas y guarniciones": "leafy-green",
+    "Arroz": "bean",
+    "Carnes": "beef",
+    "Cocas": "pizza",
+    "Huevos": "egg",
+    "Lasañas": "layers",
+    "Pan": "wheat",
+    "Pasta": "utensils",
+    "Patatas": "sprout",
+    "Pescado": "fish",
+    "Platos fríos": "snowflake",
+    "Purés": "ice-cream-bowl",
+    "Sopas": "soup",
+    "Verduras": "carrot",
+    "Otros": "chef-hat"
+  }
 }

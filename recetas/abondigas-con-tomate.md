@@ -32,4 +32,4 @@ modificada: 2022-07-23
 
 ## Comentarios
 
-    Está mejor si se deja reposar algunas horas antes de servir.
+Está mejor si se deja reposar algunas horas antes de servir.

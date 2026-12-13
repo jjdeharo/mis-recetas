@@ -24,7 +24,7 @@ modificada: 2022-08-08
 
 ## Elaboración
 
-        Mezclar todo y triturar bien
+Mezclar todo y triturar bien
 
 ## Comentarios
 

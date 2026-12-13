@@ -55,6 +55,12 @@ class PruebasConstruir(unittest.TestCase):
         self.assertIn("<ol>", html)
         self.assertIn("<table>", html)
 
+    def test_sin_bloques_de_codigo(self):
+        # Ninguna receta lleva código: si aparece, es texto sangrado por error.
+        for ruta in sorted((construir.RAIZ / "recetas").glob("*.md")):
+            receta, _ = construir.leer_receta(ruta)
+            self.assertNotIn("<pre", receta["html"], ruta.name)
+
     def test_para_cuantos(self):
         ruta = construir.RAIZ / "recetas" / "huevos-al-plato.md"
         receta, _ = construir.leer_receta(ruta)

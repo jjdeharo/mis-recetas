@@ -4,6 +4,7 @@ Recetario casero de Juan José de Haro: <https://jjdeharo.github.io/mis-recetas/
 
 - Buscador por nombre o ingrediente, sin que importen las tildes ni las mayúsculas.
 - Filtros por comida (primeros, segundos, merienda-cena, postres) y por tipo de plato.
+- Un menú lateral con las categorías y sus recetas, como el índice de la web antigua, además de los filtros.
 - En cada receta se puede cambiar el número de personas y las cantidades se recalculan; los ingredientes se tachan y los pasos se marcan como hechos al tocarlos; la pantalla se puede dejar encendida mientras se cocina y la letra se puede agrandar.
 - Se puede instalar en el móvil y funciona sin conexión.
 - No recoge ningún dato de quien la visita.
@@ -16,7 +17,7 @@ Sustituye a la antigua [misrecetas.tiddlyhost.com](https://misrecetas.tiddlyhost
 |---|---|
 | `recetas/` | Una receta por archivo Markdown, con sus datos (título, comida, tipo, fechas) en la cabecera. |
 | `paginas/` | Páginas de la web que no son recetas: cantidades por persona, ayuda, créditos y privacidad. |
-| `categorias.json` | Las categorías de comida y de tipo, en el orden en que salen en los filtros. |
+| `categorias.json` | Las categorías de comida y de tipo, en el orden en que salen en el menú y en los filtros, y el icono de cada una. |
 | `herramientas/construir.py` | Comprueba las recetas y genera `datos/recetas.json`, lo único que lee la web. |
 | `herramientas/pruebas.py` | Pruebas de `construir.py` y de que todas las recetas estén bien escritas. |
 | `herramientas/importar_tiddlywiki.py` | Conversión de la web antigua, usada una vez (13-12-2026). |

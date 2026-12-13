@@ -8,5 +8,6 @@
 | [4](0004-tema-del-sistema.md) | El tema es el del sistema y lo elegido a mano dura mientras el sistema no cambie |
 | [5](0005-receta-para-usar-cocinando.md) | La receta está pensada para usarla mientras se cocina |
 | [6](0006-sin-conexion-e-instalable.md) | Se puede instalar y funciona sin conexión |
+| [7](0007-menu-lateral-de-categorias.md) | Menú lateral de categorías, además de los filtros |
 
 Plantilla: [0000-plantilla.md](0000-plantilla.md). Para una nueva: `nuevo-adr "Título"` desde la raíz.

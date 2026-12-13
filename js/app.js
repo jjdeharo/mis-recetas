@@ -316,7 +316,7 @@ const buscador = $('#buscar');
 const borrarBusqueda = $('#borrar-busqueda');
 
 // En el móvil no cabe el texto largo de ayuda del buscador.
-const pantallaEstrecha = matchMedia('(max-width: 520px)');
+const pantallaEstrecha = matchMedia('(max-width: 900px)');
 function ajustarAyudaBuscador() {
   buscador.placeholder = pantallaEstrecha.matches ? 'Buscar…' : 'Buscar receta o ingrediente';
 }
@@ -963,6 +963,7 @@ $('#contenido').addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     cerrarMenus();
+    if (menuLateral.classList.contains('abierto')) abrirMenuMovil(false);
     if (botonFiltros.getAttribute('aria-expanded') === 'true') abrirPanel(false);
   }
   // Flechas del teclado: receta anterior y siguiente.
@@ -990,6 +991,115 @@ function pintarPagina(clave) {
   scrollTo(0, 0);
 }
 
+/* ---------------- Menú lateral de categorías ---------------- */
+// Como el índice de la web antigua: las categorías de comida y de tipo, con
+// su icono y su número de recetas; cada una se despliega para ver sus recetas.
+// En pantallas anchas está siempre a la izquierda; en el móvil sale desde la
+// izquierda con el botón de menú.
+
+const menuLateral = $('#menu-lateral');
+const velo = $('#velo');
+const botonMenu = $('#btn-menu');
+const pantallaAncha = matchMedia('(min-width: 1000px)');
+const ramasAbiertas = new Set(JSON.parse(sessionStorage.getItem('mr-ramas') || '[]'));
+
+function construirMenu() {
+  const iconos = estado.datos.categorias.iconos || {};
+  let contador = 0;
+  const rama = (clave, categoria) => {
+    const recetas = estado.datos.recetas.filter((r) => r[clave].includes(categoria));
+    const id = `rama-${++contador}`;
+    const llave = `${clave}:${categoria}`;
+    const abierta = ramasAbiertas.has(llave);
+    const destino = direccionLista({ q: '', comida: clave === 'comida' ? [categoria] : [], tipo: clave === 'tipo' ? [categoria] : [] });
+    return `<li class="rama" data-llave="${escapar(llave)}">
+      <div class="rama-fila">
+        <button type="button" class="rama-abrir" aria-expanded="${abierta}" aria-controls="${id}" aria-label="${abierta ? 'Oculta' : 'Muestra'} las recetas de ${escapar(categoria)}" data-tip="${abierta ? 'Oculta' : 'Muestra'} sus recetas">${icono('chevron-right')}</button>
+        <a class="rama-nombre" href="${destino}">${icono(iconos[categoria] || 'utensils')}<span>${escapar(categoria)}</span><span class="cuantas">${recetas.length}</span></a>
+      </div>
+      <div class="plegable${abierta ? ' abierto' : ''}" id="${id}"${abierta ? '' : ' inert'}><div class="plegable-dentro">
+        <ul class="hojas">${recetas.map((r) => `<li><a href="#/receta/${r.id}" data-receta="${r.id}">${escapar(r.titulo)}</a></li>`).join('')}</ul>
+      </div></div>
+    </li>`;
+  };
+  const grupo = (clave, titulo) => `<section class="menu-grupo">
+      <h2>${titulo}</h2>
+      <ul class="arbol">${categoriasDe(clave).map((c) => rama(clave, c)).join('')}</ul>
+    </section>`;
+  menuLateral.innerHTML = `<div class="menu-movil-cabecera">
+      <a class="marca" href="#/"><span class="marca-icono"><svg class="icono"><use href="#i-cooking-pot"/></svg></span><span>Mis recetas</span></a>
+      <button type="button" class="boton-mini" data-cerrar-menu aria-label="Cierra el menú">${icono('x')}</button>
+    </div>
+    <a class="menu-todas" href="#/">${icono('utensils')}<span>Todas las recetas</span><span class="cuantas">${estado.datos.recetas.length}</span></a>
+    ${grupo('comida', 'Comida')}
+    ${grupo('tipo', 'Tipo de plato')}`;
+}
+
+// Señala en el menú lo que se está viendo: la categoría de la lista o la receta.
+function actualizarMenu(direccion) {
+  $$('[aria-current]', menuLateral).forEach((e) => e.removeAttribute('aria-current'));
+  if (direccion.ruta === '/') {
+    const { q, comida, tipo } = direccion;
+    if (!q && !comida.length && !tipo.length) $('.menu-todas', menuLateral)?.setAttribute('aria-current', 'page');
+    else if (!q && comida.length + tipo.length === 1) {
+      const llave = comida.length ? `comida:${comida[0]}` : `tipo:${tipo[0]}`;
+      $$('.rama', menuLateral).find((r) => r.dataset.llave === llave)?.querySelector('.rama-nombre').setAttribute('aria-current', 'page');
+    }
+  } else if (direccion.ruta.startsWith('/receta/')) {
+    const id = decodeURIComponent(direccion.ruta.slice('/receta/'.length));
+    $$(`[data-receta="${CSS.escape(id)}"]`, menuLateral).forEach((a) => a.setAttribute('aria-current', 'page'));
+  }
+}
+
+function abrirMenuMovil(abrir) {
+  if (pantallaAncha.matches) return;
+  menuLateral.classList.toggle('abierto', abrir);
+  menuLateral.inert = !abrir;
+  velo.hidden = !abrir;
+  botonMenu.setAttribute('aria-expanded', String(abrir));
+  document.body.classList.toggle('sin-desplazar', abrir);
+  if (abrir) ($('[aria-current]', menuLateral) || $('a', menuLateral))?.focus({ preventScroll: true });
+  else if (menuLateral.contains(document.activeElement)) botonMenu.focus();
+}
+
+// En pantalla ancha el menú está siempre; en el móvil, oculto hasta abrirlo.
+function ajustarMenuAPantalla() {
+  menuLateral.classList.remove('abierto');
+  velo.hidden = true;
+  document.body.classList.remove('sin-desplazar');
+  botonMenu.setAttribute('aria-expanded', 'false');
+  menuLateral.inert = !pantallaAncha.matches;
+}
+pantallaAncha.addEventListener('change', ajustarMenuAPantalla);
+ajustarMenuAPantalla();
+
+botonMenu.addEventListener('click', () => abrirMenuMovil(!menuLateral.classList.contains('abierto')));
+velo.addEventListener('click', () => abrirMenuMovil(false));
+
+menuLateral.addEventListener('click', (e) => {
+  const abrir = e.target.closest('.rama-abrir');
+  if (abrir) {
+    const rama = abrir.closest('.rama');
+    const plegable = $(`#${abrir.getAttribute('aria-controls')}`);
+    const abierta = !plegable.classList.contains('abierto');
+    plegable.classList.toggle('abierto', abierta);
+    plegable.inert = !abierta;
+    abrir.setAttribute('aria-expanded', String(abierta));
+    const nombre = rama.dataset.llave.split(':').slice(1).join(':');
+    abrir.setAttribute('aria-label', `${abierta ? 'Oculta' : 'Muestra'} las recetas de ${nombre}`);
+    abrir.dataset.tip = `${abierta ? 'Oculta' : 'Muestra'} sus recetas`;
+    if (abierta) ramasAbiertas.add(rama.dataset.llave); else ramasAbiertas.delete(rama.dataset.llave);
+    sessionStorage.setItem('mr-ramas', JSON.stringify([...ramasAbiertas]));
+    return;
+  }
+  if (e.target.closest('[data-cerrar-menu]')) {
+    abrirMenuMovil(false);
+    return;
+  }
+  // Al elegir algo en el móvil, el menú se cierra.
+  if (e.target.closest('a')) abrirMenuMovil(false);
+});
+
 /* ---------------- Enrutado ---------------- */
 
 let rutaAnterior = null;
@@ -1015,6 +1125,7 @@ function pintar() {
       else pintarPagina(ruta.slice(1));
     }
     $$('.acciones a.boton').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === `#${ruta}`));
+    actualizarMenu(direccion);
   });
   rutaAnterior = ruta;
 }
@@ -1037,6 +1148,7 @@ async function arrancar() {
     receta._busqueda = normalizar(`${receta.titulo} ${receta.comida.join(' ')} ${receta.tipo.join(' ')} ${receta.texto}`);
     estado.porId.set(receta.id, receta);
   }
+  construirMenu();
   pintar();
 }
 

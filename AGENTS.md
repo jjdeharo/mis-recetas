@@ -26,7 +26,8 @@ modificada: AAAA-MM-DD
   empanadillas»). Con él, la web deja cambiar el número de personas; sin él,
   solo multiplicar. Ponlo siempre que la receta lo diga.
 - `comida` y `tipo`, de las de `categorias.json`; una nueva solo si no encaja
-  ninguna, y entonces se añade también allí. Pueden faltar.
+  ninguna, y entonces se añade también allí, con su icono de Lucide en
+  `iconos` (y el símbolo en `index.html`). Pueden faltar.
 - El cuerpo, con los apartados de siempre: `## Ingredientes para N personas`
   (lista con `- `), `## Elaboración` (pasos con `1. `, `2. `…) y, si hace
   falta, `## Comentarios`. Un apartado cuyo título dice «Ingredientes» hace que

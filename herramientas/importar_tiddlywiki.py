@@ -140,7 +140,8 @@ def convertir(texto, titulo):
         if bruta.strip() == "---":
             salida.extend(["", "---", ""])
             continue
-        salida.append(en_linea(bruta))
+        # Sin el sangrado: en Markdown, cuatro espacios lo volverían código.
+        salida.append(en_linea(bruta.lstrip()))
     volcar_tabla()
 
     # Quita las líneas en blanco entre elementos de una misma lista, para que
