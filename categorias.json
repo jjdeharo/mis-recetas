@@ -13,8 +13,7 @@
     "Pescado y marisco",
     "Verduras y patatas",
     "Sopas y cremas",
-    "Ensaladas y platos fríos",
-    "Aperitivos y bocadillos",
+    "Aperitivos y platos fríos",
     "Pan y masas",
     "Salsas, guarniciones y conservas",
     "Dulces"
@@ -31,8 +30,7 @@
     "Pescado y marisco": "fish",
     "Verduras y patatas": "carrot",
     "Sopas y cremas": "soup",
-    "Ensaladas y platos fríos": "leafy-green",
-    "Aperitivos y bocadillos": "croissant",
+    "Aperitivos y platos fríos": "croissant",
     "Pan y masas": "wheat",
     "Salsas, guarniciones y conservas": "amphora",
     "Dulces": "cookie"

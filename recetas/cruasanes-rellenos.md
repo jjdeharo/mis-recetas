@@ -3,7 +3,7 @@ titulo: Cruasanes rellenos
 comida:
   - Merienda-cena
 tipo:
-  - Aperitivos y bocadillos
+  - Aperitivos y platos fríos
 creada: 2022-07-23
 modificada: 2022-07-23
 ---

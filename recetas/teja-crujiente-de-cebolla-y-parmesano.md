@@ -3,7 +3,7 @@ titulo: Teja crujiente de cebolla y parmesano
 comida:
   - Merienda-cena
 tipo:
-  - Aperitivos y bocadillos
+  - Aperitivos y platos fríos
 creada: 2026-05-26
 modificada: 2026-05-26
 ---

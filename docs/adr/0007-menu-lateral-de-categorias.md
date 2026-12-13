@@ -19,8 +19,8 @@ En la web antigua (TiddlyWiki), Juanjo navegaba por un índice lateral de catego
 Al verlas en el menú se reordenaron, a propuesta del agente y con el visto bueno de Juanjo:
 
 - **Comida** sigue con Primeros platos, Segundos platos, Merienda-cena y Postres. La lleva todo lo que es un plato; los panes, salsas y conservas no, y se encuentran por su tipo.
-- **Tipo de plato** pasa a doce tipos, ninguno vacío y sin «Otros»: Arroces; Pasta y lasañas; Huevos; Carnes; Pescado y marisco; Verduras y patatas; Sopas y cremas; Ensaladas y platos fríos; Aperitivos y bocadillos; Pan y masas; Salsas, guarniciones y conservas; Dulces. Toda receta lleva al menos uno, y puede llevar dos (las patatas de guarnición).
-- Se quitaron Purés y Verduras (vacíos), Lasañas y Cocas (dos recetas cada uno, unidos a Pasta y a Pan) y Otros.
+- **Tipo de plato** pasa a once tipos, ninguno vacío y sin «Otros»: Arroces; Pasta y lasañas; Huevos; Carnes; Pescado y marisco; Verduras y patatas; Sopas y cremas; Aperitivos y platos fríos; Pan y masas; Salsas, guarniciones y conservas; Dulces. Toda receta lleva al menos uno, y puede llevar dos (las patatas de guarnición).
+- Se quitaron Purés y Verduras (vacíos), Lasañas y Cocas (dos recetas cada uno, unidos a Pasta y a Pan) y Otros. Al borrar las siete recetas vacías, «Ensaladas y platos fríos» y «Aperitivos y bocadillos» se quedaron con una y dos recetas, y se unieron en «Aperitivos y platos fríos».
 
 ## Alternativas descartadas
 
