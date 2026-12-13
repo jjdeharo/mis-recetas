@@ -25,4 +25,4 @@ Screen Wake Lock: disponible en Chromium, en Safari desde la 16.4 y en Firefox d
 
 ## Validación
 
-Pruebas con Playwright (`probar-web`) en Chromium, Firefox y WebKit, escritorio y móvil: tachar con el dedo y con la barra espaciadora, anterior y siguiente dentro de un filtro, tamaño de letra y vuelta al normal. Revisión con axe-core 4.14 sin incidencias en la lista, los filtros y dos recetas, en los dos temas.
+Pruebas con Playwright (`probar-web`) en Chromium y Firefox, escritorio y móvil (Safari y Apple quedan fuera: la web es solo para Juanjo): tachar con el dedo y con la barra espaciadora, anterior y siguiente dentro de un filtro, tamaño de letra y vuelta al normal. Revisión con axe-core 4.14 sin incidencias en la lista, los filtros y dos recetas, en los dos temas.

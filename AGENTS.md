@@ -40,5 +40,7 @@ modificada: AAAA-MM-DD
 - Al publicar una versión nueva del código (no al añadir recetas): subir la
   versión en el pie (`index.html`), en `paginas/creditos.md` y en `VERSION` de
   `sw.js`, y etiquetar `vX.Y.Z` con sus notas en GitHub.
-- Probar con `probar-web` en los tres navegadores, móvil y los dos temas antes
-  de dar un cambio de aspecto por bueno, y revisar la accesibilidad con axe.
+- Probar con `probar-web -n chromium,firefox` (escritorio y móvil, los dos
+  temas) antes de dar un cambio de aspecto por bueno, y revisar la
+  accesibilidad con axe. Sin Safari ni nada de Apple: la web es solo para
+  Juanjo (13-12-2026: «sobran las pruebas en safari y cualquier sistema de apple»).
