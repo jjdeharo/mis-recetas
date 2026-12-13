@@ -20,7 +20,7 @@ En el TiddlyWiki cada receta era un «tiddler» con su texto en marcado de Tiddl
 
 ## Consecuencias
 
-- Siete recetas estaban vacías en el original (solo el título); se conservan y la web las marca como «Pendiente de escribir».
+- Siete recetas estaban vacías en el original (solo el título). Al principio se conservaron, marcadas como «Pendiente de escribir»; el 13-12-2026 Juanjo pidió borrarlas. La web sigue marcando así una receta sin texto.
 - Una línea de «Panecillos Heidi» estaba mal formada en el original (el aceite, fuera de la lista); se corrigió al convertir.
 
 ## Validación

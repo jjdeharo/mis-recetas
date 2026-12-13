@@ -25,7 +25,7 @@ Al verlas en el menú se reordenaron, a propuesta del agente y con el visto buen
 ## Alternativas descartadas
 
 - **Sustituir los filtros por el menú**: Juanjo pidió mantenerlos, y el menú no combina categorías.
-- **Mostrar todas las recetas desplegadas**: con 57 recetas en varias categorías, el menú sería muy largo; se despliega solo lo que se pide.
+- **Mostrar todas las recetas desplegadas**: con medio centenar de recetas, varias en más de una categoría, el menú sería muy largo; se despliega solo lo que se pide.
 
 ## Validación
 
