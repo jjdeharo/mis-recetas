@@ -1,0 +1,3 @@
+# Lo genera herramientas/construir.py; en la web lo genera GitHub al publicar.
+datos/
+__pycache__/

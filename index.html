@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis recetas</title>
+  <meta name="description" content="Recetario casero: buscador por nombre o ingrediente, filtros por comida y tipo, y modo cocina con la pantalla encendida.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mis recetas">
+  <meta property="og:description" content="Recetario casero con buscador, filtros y modo cocina.">
+  <meta property="og:image" content="https://jjdeharo.github.io/mis-recetas/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://jjdeharo.github.io/mis-recetas/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // El tema se fija antes de pintar nada, para que no parpadee. Manda el del
+    // sistema; el elegido a mano solo dura mientras el sistema no cambie el suyo
+    // y no se guarda para otra visita (ADR 4).
+    (function () {
+      var sistema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      var tema = sistema;
+      try {
+        var guardado = JSON.parse(sessionStorage.getItem('mr-tema') || 'null');
+        if (guardado && guardado.sistema === sistema) tema = guardado.tema;
+      } catch (e) {}
+      document.documentElement.dataset.tema = tema;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Iconos de Lucide (https://lucide.dev), licencia ISC. Ver Créditos. -->
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-a-arrow-down" viewBox="0 0 24 24"><path d="M3.5 13h6"/><path d="m2 16 4.5-9 4.5 9"/><path d="M18 7v9"/><path d="m14 12 4 4 4-4"/></symbol>
+    <symbol id="i-a-arrow-up" viewBox="0 0 24 24"><path d="M3.5 13h6"/><path d="m2 16 4.5-9 4.5 9"/><path d="M18 16V7"/><path d="m14 11 4-4 4 4"/></symbol>
+    <symbol id="i-cooking-pot" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera-fila">
+      <a class="marca" href="#/" aria-label="Mis recetas: volver a la lista">
+        <span class="marca-icono"><svg class="icono"><use href="#i-cooking-pot"/></svg></span>
+        <span class="marca-nombre">Mis recetas</span>
+      </a>
+      <div class="buscador">
+        <svg class="icono" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="borrar-busqueda" class="boton-mini" aria-label="Borrar la búsqueda" data-tip="Borra la búsqueda" hidden><svg class="icono"><use href="#i-x"/></svg></button>
+      </div>
+      <nav class="acciones" aria-label="Herramientas">
+        <button type="button" id="btn-filtros" class="boton" aria-expanded="false" aria-controls="panel-filtros" data-tip="Filtra por comida y tipo">
+          <svg class="icono"><use href="#i-sliders-horizontal"/></svg><span class="rotulo">Filtros</span><span class="insignia" id="insignia-filtros" hidden></span>
+        </button>
+        <a class="boton" href="#/cantidades" data-tip="Cantidades por persona de arroz, pasta y cuscús">
+          <svg class="icono"><use href="#i-scale"/></svg><span class="rotulo">Cantidades</span>
+        </a>
+        <button type="button" id="btn-tema" class="boton solo-icono" data-tip="Cambia a tema oscuro" aria-label="Cambia a tema oscuro">
+          <svg class="icono"><use href="#i-moon"/></svg>
+        </button>
+      </nav>
+    </div>
+    <div id="panel-filtros" class="plegable" inert>
+      <div class="plegable-dentro">
+        <div class="panel-filtros" id="contenido-filtros"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <p class="cargando">Cargando recetas…</p>
+  </main>
+
+  <footer class="pie">
+    <p>
+      <a href="#/">Mis recetas</a> ·
+      <a href="https://github.com/jjdeharo/mis-recetas/releases" target="_blank" rel="noopener" id="version">v1.0.0</a> ·
+      © 2026 <a href="https://bilateria.org" target="_blank" rel="noopener">Juan José de Haro</a> ·
+      Recetas con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+    </p>
+    <p>
+      <a href="#/ayuda">Cómo añadir recetas</a> ·
+      <a href="#/creditos">Créditos y uso de IA</a> ·
+      <a href="#/privacidad">Privacidad</a>
+    </p>
+  </footer>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+  <div id="globo" class="globo" aria-hidden="true" hidden></div>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

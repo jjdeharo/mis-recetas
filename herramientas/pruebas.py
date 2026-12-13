@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Pruebas del programa que prepara las recetas (construir.py).
+
+Se pasan solas en GitHub con cada cambio; en local:
+    python3 herramientas/pruebas.py
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import construir  # noqa: E402
+
+EJEMPLO = """---
+titulo: Tortilla de prueba
+comida:
+  - Merienda-cena
+tipo:
+  - Huevos
+  - Acompañamientos, salsas y guarniciones
+creada: 2026-12-13
+modificada: 2026-12-14
+---
+
+## Ingredientes para 2 personas
+
+- 4 huevos.
+- Sal
+
+## Elaboración
+
+1. Batir.
+2. Cuajar.
+"""
+
+
+class PruebasConstruir(unittest.TestCase):
+    def test_cabecera_con_listas_y_comas(self):
+        datos, cuerpo = construir.leer_cabecera(EJEMPLO, "x.md")
+        self.assertEqual(datos["titulo"], "Tortilla de prueba")
+        self.assertEqual(datos["tipo"], ["Huevos", "Acompañamientos, salsas y guarniciones"])
+        self.assertTrue(cuerpo.startswith("## Ingredientes"))
+
+    def test_sin_cabecera_da_error_claro(self):
+        with self.assertRaises(construir.ErrorReceta):
+            construir.leer_cabecera("## Ingredientes\n", "x.md")
+
+    def test_resumen_de_ingredientes(self):
+        _, cuerpo = construir.leer_cabecera(EJEMPLO, "x.md")
+        self.assertEqual(construir.resumen_ingredientes(construir.a_html(cuerpo)), "4 huevos, Sal")
+
+    def test_pasos_numerados_y_tablas(self):
+        html = construir.a_html("1. Uno\n2. Dos\n\n| A | B |\n|---|---|\n| 1 | 2 |\n")
+        self.assertIn("<ol>", html)
+        self.assertIn("<table>", html)
+
+    def test_todas_las_recetas_son_correctas(self):
+        for ruta in sorted((construir.RAIZ / "recetas").glob("*.md")):
+            with self.subTest(receta=ruta.name):
+                receta, _ = construir.leer_receta(ruta)
+                self.assertTrue(receta["titulo"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

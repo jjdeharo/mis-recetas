@@ -1,0 +1,8 @@
+{
+  "comida": ["Primeros platos", "Segundos platos", "Merienda-cena", "Postres"],
+  "tipo": [
+    "Acompañamientos, salsas y guarniciones", "Arroz", "Carnes", "Cocas",
+    "Huevos", "Lasañas", "Pan", "Pasta", "Patatas", "Pescado",
+    "Platos fríos", "Purés", "Sopas", "Verduras", "Otros"
+  ]
+}
