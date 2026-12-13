@@ -3,7 +3,7 @@ titulo: Macarrones con queso
 comida:
   - Primeros platos
 tipo:
-  - Pasta
+  - Pasta y lasañas
 para: 5 personas
 creada: 2022-07-23
 modificada: 2022-08-08

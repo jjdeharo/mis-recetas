@@ -3,7 +3,7 @@ titulo: Patatas a lo pobre
 comida:
   - Segundos platos
 tipo:
-  - Patatas
+  - Verduras y patatas
 creada: 2026-09-01
 modificada: 2026-09-01
 ---

@@ -3,7 +3,7 @@ titulo: Mac and cheese gratinado
 comida:
   - Segundos platos
 tipo:
-  - Pasta
+  - Pasta y lasañas
 para: 6 raciones
 creada: 2026-10-01
 modificada: 2026-10-01

@@ -1,7 +1,9 @@
 ---
 titulo: Empanadillas de atún, tomate, huevo y aceitunas
+comida:
+  - Merienda-cena
 tipo:
-  - Otros
+  - Pan y masas
 para: 32 empanadillas
 creada: 2026-08-09
 modificada: 2026-08-09

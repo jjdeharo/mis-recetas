@@ -1,7 +1,9 @@
 ---
 titulo: Gratinado de arroz y atún con tomate
+comida:
+  - Primeros platos
 tipo:
-  - Arroz
+  - Arroces
 creada: 2026-03-10
 modificada: 2026-03-10
 ---

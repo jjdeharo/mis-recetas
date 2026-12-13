@@ -2,6 +2,8 @@
 titulo: Berenjenas rellenas de atún
 comida:
   - Primeros platos
+tipo:
+  - Verduras y patatas
 para: 1 persona
 creada: 2022-07-23
 modificada: 2022-08-08

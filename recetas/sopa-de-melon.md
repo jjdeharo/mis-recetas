@@ -3,7 +3,7 @@ titulo: Sopa de melón
 comida:
   - Primeros platos
 tipo:
-  - Platos fríos
+  - Sopas y cremas
 para: 4 personas
 creada: 2022-07-23
 modificada: 2022-08-08

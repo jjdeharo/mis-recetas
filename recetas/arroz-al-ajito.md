@@ -3,8 +3,8 @@ titulo: Arroz al ajito
 comida:
   - Primeros platos
 tipo:
-  - Acompañamientos, salsas y guarniciones
-  - Arroz
+  - Arroces
+  - Salsas, guarniciones y conservas
 creada: 2022-07-23
 modificada: 2022-08-08
 ---

@@ -1,7 +1,7 @@
 ---
 titulo: Guarnición pavo navidad
 tipo:
-  - Acompañamientos, salsas y guarniciones
+  - Salsas, guarniciones y conservas
 para: 7 personas
 creada: 2023-12-25
 modificada: 2023-12-25

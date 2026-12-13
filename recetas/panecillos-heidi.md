@@ -1,7 +1,7 @@
 ---
 titulo: Panecillos Heidi
 tipo:
-  - Pan
+  - Pan y masas
 para: 5 bocadillos
 creada: 2026-02-15
 modificada: 2026-02-15

@@ -1,7 +1,9 @@
 ---
 titulo: Trucha al horno
+comida:
+  - Segundos platos
 tipo:
-  - Pescado
+  - Pescado y marisco
 para: 4 personas
 creada: 2026-07-30
 modificada: 2026-07-30

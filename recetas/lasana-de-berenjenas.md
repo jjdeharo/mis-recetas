@@ -3,7 +3,8 @@ titulo: Lasaña de berenjenas
 comida:
   - Primeros platos
 tipo:
-  - Lasañas
+  - Pasta y lasañas
+  - Verduras y patatas
 creada: 2022-08-08
 modificada: 2022-08-08
 ---

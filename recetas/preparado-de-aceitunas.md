@@ -1,7 +1,7 @@
 ---
 titulo: Preparado de aceitunas
 tipo:
-  - Otros
+  - Salsas, guarniciones y conservas
 creada: 2022-07-23
 modificada: 2024-10-19
 ---

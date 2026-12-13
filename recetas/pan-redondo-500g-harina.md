@@ -1,7 +1,7 @@
 ---
 titulo: Pan redondo 500g harina
 tipo:
-  - Pan
+  - Pan y masas
 creada: 2025-04-16
 modificada: 2025-04-16
 ---

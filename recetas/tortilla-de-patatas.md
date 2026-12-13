@@ -4,7 +4,6 @@ comida:
   - Merienda-cena
 tipo:
   - Huevos
-  - Platos fríos
 para: 3 personas
 creada: 2022-07-23
 modificada: 2022-07-23

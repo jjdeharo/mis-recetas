@@ -3,7 +3,7 @@ titulo: Sopa de cebolla
 comida:
   - Primeros platos
 tipo:
-  - Sopas
+  - Sopas y cremas
 creada: 2022-07-23
 modificada: 2022-08-08
 ---

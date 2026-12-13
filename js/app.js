@@ -5,7 +5,7 @@
 // archivos Markdown de recetas/) y pinta tres clases de vista según la
 // dirección:
 //   #/               lista de recetas, con búsqueda y filtros en la dirección
-//                    (#/?q=huevos&comida=Postres&tipo=Pan|Cocas)
+//                    (#/?q=huevos&comida=Postres&tipo=Huevos|Dulces)
 //   #/receta/<id>    una receta
 //   #/<página>       cantidades, ayuda, créditos o privacidad
 // No guarda nada fuera del dispositivo ni se comunica con ningún servicio.

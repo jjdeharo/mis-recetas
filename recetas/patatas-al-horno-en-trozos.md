@@ -1,8 +1,8 @@
 ---
 titulo: Patatas al horno en trozos
 tipo:
-  - Patatas
-  - Acompañamientos, salsas y guarniciones
+  - Verduras y patatas
+  - Salsas, guarniciones y conservas
 creada: 2026-03-12
 modificada: 2026-03-12
 ---

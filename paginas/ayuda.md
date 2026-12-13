@@ -15,7 +15,7 @@ Dile al asistente la receta tal como la tengas (copiada de una web, dictada o es
 3. Cambia el ejemplo por tu receta. Lo de arriba, entre las dos líneas `---`, son los datos que usan el buscador y los filtros:
     - `titulo`: el nombre que se verá.
     - `comida`: uno o varios de Primeros platos, Segundos platos, Merienda-cena y Postres. Cada uno en su línea, empezando por dos espacios y un guion. Se puede quitar si no encaja en ninguno.
-    - `tipo`: uno o varios de los que salen en «Filtros», como Huevos, Pasta o Pescado. Si pones uno nuevo, se añade solo a los filtros.
+    - `tipo`: uno o varios de los que salen en «Filtros», como Huevos, Carnes o Dulces. Si pones uno nuevo, se añade solo a los filtros.
     - `para`: para cuántos es, con un número y una palabra: `4 personas`, `32 empanadillas`. Sirve para poder cambiar el número de personas en la web. Si no se pone, la web solo deja multiplicar las cantidades.
     - `creada` y `modificada`: la fecha, como año-mes-día.
 4. Pulsa **Commit changes** y, en la ventana que se abre, otra vez **Commit changes**.

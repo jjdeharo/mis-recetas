@@ -1,7 +1,7 @@
 ---
 titulo: Pan redondo 400g harina (60% hidratación)
 tipo:
-  - Pan
+  - Pan y masas
 creada: 2025-04-15
 modificada: 2025-04-15
 ---

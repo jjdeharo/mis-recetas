@@ -1,5 +1,7 @@
 ---
 titulo: Jarrete deshilachado al horno con arroz pilaf
+comida:
+  - Segundos platos
 tipo:
   - Carnes
 para: 7 personas

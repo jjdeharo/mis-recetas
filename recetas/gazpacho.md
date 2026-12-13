@@ -3,7 +3,7 @@ titulo: Gazpacho
 comida:
   - Primeros platos
 tipo:
-  - Platos fríos
+  - Sopas y cremas
 creada: 2022-07-23
 modificada: 2022-08-08
 ---

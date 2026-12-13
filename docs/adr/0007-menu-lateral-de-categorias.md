@@ -14,6 +14,14 @@ En la web antigua (TiddlyWiki), Juanjo navegaba por un índice lateral de catego
 - A partir de 1000 px de ancho, el menú está siempre a la izquierda y se queda fijo al bajar. Por debajo, se abre con un botón de menú en la cabecera, sale desde la izquierda sobre un velo y se cierra al elegir algo, con la X, con Escape o pulsando fuera.
 - Los filtros se mantienen: sirven para combinar categorías y buscar a la vez.
 
+## Las categorías (revisadas el 13-12-2026)
+
+Al verlas en el menú se reordenaron, a propuesta del agente y con el visto bueno de Juanjo:
+
+- **Comida** sigue con Primeros platos, Segundos platos, Merienda-cena y Postres. La lleva todo lo que es un plato; los panes, salsas y conservas no, y se encuentran por su tipo.
+- **Tipo de plato** pasa a doce tipos, ninguno vacío y sin «Otros»: Arroces; Pasta y lasañas; Huevos; Carnes; Pescado y marisco; Verduras y patatas; Sopas y cremas; Ensaladas y platos fríos; Aperitivos y bocadillos; Pan y masas; Salsas, guarniciones y conservas; Dulces. Toda receta lleva al menos uno, y puede llevar dos (las patatas de guarnición).
+- Se quitaron Purés y Verduras (vacíos), Lasañas y Cocas (dos recetas cada uno, unidos a Pasta y a Pan) y Otros.
+
 ## Alternativas descartadas
 
 - **Sustituir los filtros por el menú**: Juanjo pidió mantenerlos, y el menú no combina categorías.

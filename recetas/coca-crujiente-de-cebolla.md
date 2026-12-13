@@ -1,7 +1,9 @@
 ---
 titulo: Coca crujiente de cebolla
+comida:
+  - Merienda-cena
 tipo:
-  - Cocas
+  - Pan y masas
 creada: 2026-03-08
 modificada: 2026-03-08
 ---

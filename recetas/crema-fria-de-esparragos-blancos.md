@@ -1,7 +1,9 @@
 ---
 titulo: Crema fría de espárragos blancos
+comida:
+  - Primeros platos
 tipo:
-  - Platos fríos
+  - Sopas y cremas
 para: 4 personas
 creada: 2026-08-03
 modificada: 2026-08-19
