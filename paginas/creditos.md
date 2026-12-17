@@ -19,4 +19,4 @@ El código tiene licencia [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.ht
 - Iconos de [Lucide](https://lucide.dev), licencia ISC.
 - Las recetas se pasan de Markdown a HTML con [Python-Markdown](https://python-markdown.github.io/), licencia BSD, al publicar la web; no se carga en el navegador.
 
-Versión 1.2.1 · [Notas de cada versión](https://github.com/jjdeharo/mis-recetas/releases)
+Versión 1.2.2 · [Notas de cada versión](https://github.com/jjdeharo/mis-recetas/releases)
