@@ -17,6 +17,7 @@ modificada: 2026-12-19
 - 2 cebollas
 - 200 g de tomate frito
 - 200 ml de vino blanco
+- 300 ml de fumet de pescado (o agua)
 - 1 hoja de laurel
 - Harina para enharinar el pescado
 - Aceite de oliva
@@ -37,9 +38,9 @@ Para la picada:
 3. Calentar aceite abundante en una sartén, freír las rebanadas de pan y reservarlas. En el mismo aceite, freír ligeramente el rape por los dos lados y reservarlo.
 4. En una cazuela con un chorrito de aceite, freír las gambas solo vuelta y vuelta, y reservarlas.
 5. Echar en la cazuela el aceite de freír el pescado. Cuando esté caliente, sofreír la cebolla picada con sal, a fuego bajo, unos 5 minutos, hasta que esté transparente.
-6. Añadir el tomate frito y remover. Echar el vino y, cuando se haya evaporado el alcohol, añadir la pimienta, el laurel y un poco de agua hirviendo. Cocer la salsa unos 3 minutos.
+6. Añadir el tomate frito y remover. Echar el vino y, cuando se haya evaporado el alcohol, añadir la pimienta, el laurel y un poco de fumet caliente. Cocer la salsa unos 3 minutos.
 7. Hacer la picada con el perejil, los ajos, el pan frito, las almendras y las avellanas, en el mortero o con la picadora.
-8. Poner en la cazuela el rape y las gambas y cocer unos 5 minutos. Añadir la picada y mover la cazuela; si hace falta, echar más agua caliente para terminar la salsa.
+8. Poner en la cazuela el rape y las gambas y cocer unos 5 minutos. Añadir la picada y mover la cazuela; si hace falta, echar más fumet caliente para terminar la salsa.
 9. Abrir las almejas en una sartén con un poco de aceite, añadirlas a la cazuela y cocer todo junto unos 5 minutos más.
 10. Tapar la cazuela y dejar reposar una hora, si es posible.
 
@@ -47,4 +48,4 @@ Para la picada:
 
 Se puede preparar con antelación.
 
-Receta de [El Forner d'Alella](https://elfornerdealella.com/ca/rap-amb-gambes-i-cloisses/).
+Receta de [El Forner d'Alella](https://elfornerdealella.com/ca/rap-amb-gambes-i-cloisses/), con fumet en lugar del agua de la original.
