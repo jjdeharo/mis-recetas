@@ -11,7 +11,7 @@ modificada: 2026-12-19
 
 ## Ingredientes para 8 personas
 
-- 8 rodajas grandes de rape
+- 8 rodajas grandes de rape (unos 1500 g en total, con la espina central)
 - 16 gambas
 - 500 g de almejas
 - 2 cebollas
