@@ -10,7 +10,6 @@ para: 5 persones
 - 400 cc de llet
 - 3 ous
 - 100 g de mantega
-- 3 ous
 - 1 culleradeta de pebre vermell picant
 - 1 culleradeta de pebre
 

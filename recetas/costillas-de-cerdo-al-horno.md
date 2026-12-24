@@ -6,7 +6,7 @@ tipo:
   - Carnes
 para: 3 personas
 creada: 2022-07-23
-modificada: 2022-07-23
+modificada: 2026-12-24
 ---
 
 ## Ingredientes para 3 personas
@@ -18,7 +18,7 @@ modificada: 2022-07-23
 
 ## Elaboración
 
-1. Sazonar las costillas con aceite, romero y sal.
+1. Sazonar las costillas con aceite, orégano y sal.
 2. Cortar la cebolla en varios trozos y ponerlas junto con las costillas en el horno a 200° durante media hora cubiertas con papel de aluminio
 3. Remover las costillas, quitar el papel de aluminio y poner media hora más al horno dándoles la vuelta a los 15 minutos. Las costillas deben quedar crujientes.
 

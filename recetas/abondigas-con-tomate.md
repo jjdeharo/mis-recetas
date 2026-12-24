@@ -1,12 +1,12 @@
 ---
-titulo: Abóndigas con tomate
+titulo: Albóndigas con tomate
 comida:
   - Segundos platos
 tipo:
   - Carnes
 para: 4 personas
 creada: 2022-07-23
-modificada: 2022-07-23
+modificada: 2026-12-24
 ---
 
 ## Ingredientes para 4 personas

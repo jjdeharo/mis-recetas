@@ -6,7 +6,7 @@ tipo:
   - Pescado y marisco
 para: 6 personas
 creada: 2026-09-13
-modificada: 2026-09-14
+modificada: 2026-12-24
 ---
 
 ## Calamares guisados
@@ -14,7 +14,7 @@ modificada: 2026-09-14
 ## Ingredientes para 6 personas
 
 - 900 g de calamar (3 paquetes congelados)
-- 1 cebolla grande g de cebolla
+- 1 cebolla grande
 - 1 pimiento rojo
 - 1 pimiento verde
 - 2 dientes de ajo

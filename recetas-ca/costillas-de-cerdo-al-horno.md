@@ -12,7 +12,7 @@ para: 3 persones
 
 ## Elaboració
 
-1. Amanir les costelles amb oli, romaní i sal.
+1. Amanir les costelles amb oli, orenga i sal.
 2. Tallar la ceba a trossos i posar-la juntament amb les costelles al forn a 200° durant mitja hora, cobertes amb paper d'alumini
 3. Remenar les costelles, treure el paper d'alumini i posar-les mitja hora més al forn, girant-les al cap de 15 minuts. Les costelles han de quedar cruixents.
 

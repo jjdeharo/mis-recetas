@@ -6,7 +6,7 @@ tipo:
   - Pasta y lasañas
 para: 5 personas
 creada: 2022-07-23
-modificada: 2022-08-08
+modificada: 2026-12-24
 ---
 
 ## Ingredientes para 5 personas
@@ -16,7 +16,6 @@ modificada: 2022-08-08
 - 400 cc de leche
 - 3 huevos
 - 100 g de mantequilla
-- 3 huevos
 - 1 cucharadita de pimentón picante
 - 1 cucharadita de pimienta
 

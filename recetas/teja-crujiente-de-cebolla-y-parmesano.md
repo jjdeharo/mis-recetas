@@ -5,7 +5,7 @@ comida:
 tipo:
   - Aperitivos y platos fríos
 creada: 2026-05-26
-modificada: 2026-05-26
+modificada: 2026-12-24
 ---
 
 ### Cantidades para una bandeja de horno
@@ -17,9 +17,7 @@ modificada: 2026-05-26
 
 La proporción útil es esta:
 
-<$latex>
-\text{por cada 100 g de cebolla, usa 40-50 g de parmesano}
-</$latex>
+**Por cada 100 g de cebolla, usa 40-50 g de parmesano.**
 
 Como no vas a quitar el agua de la cebolla, es mejor ir hacia la parte alta: **50 g de parmesano por cada 100 g de cebolla**.
 
