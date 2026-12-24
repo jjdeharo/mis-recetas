@@ -8,7 +8,11 @@
 //                    (#/?q=huevos&comida=Postres&tipo=Huevos|Dulces)
 //   #/receta/<id>    una receta
 //   #/<página>       cantidades, ayuda, créditos o privacidad
+// En cualquiera, «lengua=ca» o «lengua=es» la abre en esa lengua: lo llevan los
+// enlaces que se comparten.
 // No guarda nada fuera del dispositivo ni se comunica con ningún servicio.
+
+import { TEXTOS } from './textos.js';
 
 const REPOSITORIO = 'jjdeharo/mis-recetas';
 const RAMA = 'main';
@@ -18,6 +22,8 @@ const $ = (selector, dentro = document) => dentro.querySelector(selector);
 const $$ = (selector, dentro = document) => [...dentro.querySelectorAll(selector)];
 
 const estado = {
+  // Los datos tal como llegan y los de la lengua que se está viendo.
+  original: null,
   datos: null,
   porId: new Map(),
   // Última lista que se ha visto, para «Anterior» y «Siguiente» y para volver.
@@ -27,6 +33,21 @@ const estado = {
   pantallaEncendida: false,
   bloqueoPantalla: null,
 };
+
+/* ---------------- Lengua ---------------- */
+// Al principio, la del navegador (catalán, o castellano para las demás). La
+// elegida con los botones se recuerda en el dispositivo. La de un enlace
+// compartido vale solo para esa pestaña: no cambia la elegida (ADR 8).
+
+let lengua = [sessionStorage.getItem('mr-lengua-enlace'), localStorage.getItem('mr-lengua'),
+  /^ca\b/i.test(navigator.language) ? 'ca' : 'es'].find((l) => TEXTOS[l]);
+let T = TEXTOS[lengua];
+
+// Las categorías se guardan con su nombre en castellano, también en la
+// dirección; solo cambia el nombre que se ve.
+function nombreCategoria(categoria) {
+  return estado.datos.categorias[lengua]?.[categoria] || categoria;
+}
 
 /* ---------------- Utilidades ---------------- */
 
@@ -122,8 +143,8 @@ function aplicarTema(tema) {
   const boton = $('#btn-tema');
   const otro = tema === 'oscuro' ? 'claro' : 'oscuro';
   $('use', boton).setAttribute('href', tema === 'oscuro' ? '#i-sun' : '#i-moon');
-  boton.dataset.tip = `Cambia a tema ${otro}`;
-  boton.setAttribute('aria-label', `Cambia a tema ${otro}`);
+  boton.dataset.tip = T.tema(otro === 'oscuro');
+  boton.setAttribute('aria-label', T.tema(otro === 'oscuro'));
   $('meta[name="theme-color"]:not([media])')?.remove();
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
@@ -160,6 +181,7 @@ function leerDireccion() {
     // multiplica (por=2) si la receta no dice para cuántos es.
     para: Number(parametros.get('para')) || null,
     por: Number(parametros.get('por')) || null,
+    lengua: parametros.get('lengua'),
   };
 }
 
@@ -223,7 +245,7 @@ function abrirPanel(abrir) {
   panel.classList.toggle('abierto', abrir);
   panel.inert = !abrir;
   botonFiltros.setAttribute('aria-expanded', String(abrir));
-  botonFiltros.dataset.tip = abrir ? 'Oculta los filtros' : 'Filtra por comida y tipo';
+  botonFiltros.dataset.tip = abrir ? T.filtrosCierra : T.filtrosAbre;
 }
 
 botonFiltros.addEventListener('click', () => {
@@ -232,10 +254,7 @@ botonFiltros.addEventListener('click', () => {
   abrirPanel(abrir);
 });
 
-const GRUPOS_FILTRO = [
-  { clave: 'comida', titulo: 'Comida' },
-  { clave: 'tipo', titulo: 'Tipo de plato' },
-];
+const GRUPOS_FILTRO = ['comida', 'tipo'];
 
 // Orden de las categorías de un grupo: el de categorias.json y, al final, las
 // que solo aparecen en alguna receta. Solo las que tienen alguna receta.
@@ -248,24 +267,24 @@ function categoriasDe(clave) {
 // El panel se construye una vez; después solo se ponen al día las casillas y
 // los recuentos, para no perder el foco al marcar con el teclado.
 function construirFiltros() {
-  $('#contenido-filtros').innerHTML = GRUPOS_FILTRO.map(({ clave, titulo }) => `<section class="grupo-filtro">
+  $('#contenido-filtros').innerHTML = GRUPOS_FILTRO.map((clave) => `<section class="grupo-filtro">
       <div class="grupo-cabecera">
         <button type="button" class="grupo-titulo" aria-expanded="false" aria-controls="grupo-${clave}" data-abrir="${clave}">
-          ${icono('chevron-down')}<span>${titulo}</span><span class="grupo-marcadas" id="marcadas-${clave}"></span>
+          ${icono('chevron-down')}<span>${T[clave]}</span><span class="grupo-marcadas" id="marcadas-${clave}"></span>
         </button>
-        <button type="button" class="quitar" data-quitar="${clave}" hidden>Desmarcar todo</button>
+        <button type="button" class="quitar" data-quitar="${clave}" hidden>${T.desmarcar}</button>
       </div>
       <div class="plegable" id="grupo-${clave}" inert><div class="plegable-dentro">
         <ul class="opciones">${categoriasDe(clave).map((categoria) => `<li class="opcion"><label>
           <input type="checkbox" data-grupo="${clave}" value="${escapar(categoria)}">
-          <span>${escapar(categoria)}</span><span class="cuantas"></span></label></li>`).join('')}</ul>
+          <span>${escapar(nombreCategoria(categoria))}</span><span class="cuantas"></span></label></li>`).join('')}</ul>
       </div></div>
     </section>`).join('');
 }
 
 function pintarFiltros(filtros) {
   if (!$('#contenido-filtros .grupo-filtro')) construirFiltros();
-  for (const { clave } of GRUPOS_FILTRO) {
+  for (const clave of GRUPOS_FILTRO) {
     // El recuento de cada casilla cuenta lo que saldría al marcarla, con la
     // búsqueda y los demás filtros como están.
     const base = filtrar(filtros, clave);
@@ -318,7 +337,7 @@ const borrarBusqueda = $('#borrar-busqueda');
 // En el móvil no cabe el texto largo de ayuda del buscador.
 const pantallaEstrecha = matchMedia('(max-width: 900px)');
 function ajustarAyudaBuscador() {
-  buscador.placeholder = pantallaEstrecha.matches ? 'Buscar…' : 'Buscar receta o ingrediente';
+  buscador.placeholder = pantallaEstrecha.matches ? T.buscarCorto : T.buscarLargo;
 }
 pantallaEstrecha.addEventListener('change', ajustarAyudaBuscador);
 ajustarAyudaBuscador();
@@ -355,15 +374,15 @@ function enlaceNuevaReceta() {
 
 function tarjeta(receta) {
   const etiquetas = [
-    ...receta.comida.map((c) => `<li class="etiqueta comida">${escapar(c)}</li>`),
-    ...receta.tipo.map((t) => `<li class="etiqueta">${escapar(t)}</li>`),
+    ...receta.comida.map((c) => `<li class="etiqueta comida">${escapar(nombreCategoria(c))}</li>`),
+    ...receta.tipo.map((t) => `<li class="etiqueta">${escapar(nombreCategoria(t))}</li>`),
   ].join('');
   const resumen = receta.resumen
     ? `<p class="resumen">${escapar(receta.resumen)}</p>`
-    : '<p class="resumen pendiente">Pendiente de escribir</p>';
+    : `<p class="resumen pendiente">${T.pendiente}</p>`;
   return `<li><a class="tarjeta" href="#/receta/${receta.id}">
     <h2>${escapar(receta.titulo)}</h2>${resumen}
-    ${etiquetas ? `<ul class="etiquetas" aria-label="Categorías">${etiquetas}</ul>` : ''}
+    ${etiquetas ? `<ul class="etiquetas" aria-label="${T.categorias}">${etiquetas}</ul>` : ''}
   </a></li>`;
 }
 
@@ -371,7 +390,7 @@ function pintarLista(filtros, { conservarScroll = false, restaurarScroll = false
   const recetas = ordenar(filtrar(filtros), filtros.q);
   estado.ultimaLista = recetas.map((r) => r.id);
   estado.direccionLista = direccionLista(filtros);
-  document.title = 'Mis recetas';
+  document.title = T.web;
 
   if (buscador.value.trim() !== filtros.q) buscador.value = filtros.q;
   borrarBusqueda.hidden = !buscador.value;
@@ -381,25 +400,23 @@ function pintarLista(filtros, { conservarScroll = false, restaurarScroll = false
     ...filtros.tipo.map((t) => ({ grupo: 'tipo', valor: t })),
   ];
   const chips = activos.map(({ grupo, valor }) =>
-    `<button type="button" class="filtro-activo" data-grupo="${grupo}" data-valor="${escapar(valor)}" aria-label="Quitar el filtro ${escapar(valor)}">${escapar(valor)}${icono('x')}</button>`,
+    `<button type="button" class="filtro-activo" data-grupo="${grupo}" data-valor="${escapar(valor)}" aria-label="${escapar(T.quitaFiltro(nombreCategoria(valor)))}">${escapar(nombreCategoria(valor))}${icono('x')}</button>`,
   ).join('');
 
   const total = estado.datos.recetas.length;
   const cuantas = recetas.length;
-  const recuento = cuantas === total
-    ? `<strong>${total}</strong> recetas`
-    : `<strong>${cuantas}</strong> de ${total} recetas`;
+  const recuento = T.recuento(cuantas, total);
 
   const nueva = `<li><a class="tarjeta nueva" href="${enlaceNuevaReceta()}" target="_blank" rel="noopener">
-    ${icono('plus')}<span>Añadir receta</span><small>Se abre en GitHub · <span class="enlace-ayuda">cómo se hace</span></small></a></li>`;
+    ${icono('plus')}<span>${T.anadir}</span><small>${T.seAbre} · <span class="enlace-ayuda">${T.comoSeHace}</span></small></a></li>`;
 
   const cuerpo = cuantas
     ? `<ul class="tarjetas">${recetas.map(tarjeta).join('')}${filtros.q || activos.length ? '' : nueva}</ul>`
-    : `<div class="sin-resultados"><p>No hay ninguna receta con ${filtros.q ? `«${escapar(filtros.q)}»` : 'estos filtros'}${filtros.q && activos.length ? ' y estos filtros' : ''}.</p>
-       <button type="button" class="boton" data-limpiar>Ver todas las recetas</button></div>`;
+    : `<div class="sin-resultados"><p>${T.ninguna(escapar(filtros.q), activos.length > 0)}</p>
+       <button type="button" class="boton" data-limpiar>${T.verTodas}</button></div>`;
 
-  $('#contenido').innerHTML = `<section class="lista" aria-label="Recetas">
-    <h1 class="visualmente-oculto">Mis recetas</h1>
+  $('#contenido').innerHTML = `<section class="lista" aria-label="${T.recetas}">
+    <h1 class="visualmente-oculto">${T.web}</h1>
     <div class="lista-cabecera"><p class="recuento" aria-live="polite">${recuento}</p>${chips ? `<div class="filtros-activos">${chips}</div>` : ''}</div>
     ${cuerpo}
   </section>`;
@@ -434,7 +451,7 @@ $('#contenido').addEventListener('click', (e) => {
 // ingredientes, lo pone en una columna lateral en las pantallas anchas.
 function prepararCuerpo(cuerpo) {
   const titulos = $$('h2, h3, h4', cuerpo);
-  const esIngredientes = (h) => /ingredientes|fórmula/i.test(h.textContent);
+  const esIngredientes = (h) => /ingredientes|ingredients|fórmula/i.test(h.textContent);
 
   for (const titulo of titulos) {
     const nivel = Number(titulo.tagName[1]);
@@ -463,7 +480,7 @@ function prepararCuerpo(cuerpo) {
     casilla.type = 'checkbox';
     casilla.className = 'casilla';
     const texto = [...li.childNodes].filter((n) => !/^(OL|UL)$/.test(n.nodeName)).map((n) => n.textContent).join('').trim();
-    casilla.setAttribute('aria-label', `${li.classList.contains('paso') ? 'Hecho' : 'Ya lo tengo'}: ${texto.slice(0, 90)}`);
+    casilla.setAttribute('aria-label', `${li.classList.contains('paso') ? T.hecho : T.yaLoTengo}: ${texto.slice(0, 90)}`);
     li.prepend(casilla);
   });
   $$('table', cuerpo).forEach((tabla) => {
@@ -478,7 +495,7 @@ function prepararCuerpo(cuerpo) {
   if (deIngredientes.length === 1 && titulos.length > 1) {
     const lateral = document.createElement('aside');
     lateral.className = 'lateral';
-    lateral.setAttribute('aria-label', 'Ingredientes');
+    lateral.setAttribute('aria-label', T.ingredientes);
     const principal = document.createElement('div');
     principal.className = 'principal-texto';
     const inicio = deIngredientes[0];
@@ -513,10 +530,10 @@ function alternarMarca(li, desdeCasilla = false) {
 function botonesLetra() {
   const indice = ESCALAS_LETRA.indexOf(Number(localStorage.getItem('mr-letra') || 1));
   const actual = indice === -1 ? 1 : indice;
-  return `<div class="grupo-letra" role="group" aria-label="Tamaño de la letra">
-    <button type="button" data-letra="-1" data-tip="Letra más pequeña" aria-label="Letra más pequeña"${actual === 0 ? ' disabled' : ''}>${icono('a-arrow-down')}</button>
-    <button type="button" class="valor-letra" data-letra="0" data-tip="Vuelve al tamaño normal" aria-label="Tamaño de la letra: ${Math.round(ESCALAS_LETRA[actual] * 100)} %. Pulsa para volver al normal">${Math.round(ESCALAS_LETRA[actual] * 100)} %</button>
-    <button type="button" data-letra="1" data-tip="Letra más grande" aria-label="Letra más grande"${actual === ESCALAS_LETRA.length - 1 ? ' disabled' : ''}>${icono('a-arrow-up')}</button>
+  return `<div class="grupo-letra" role="group" aria-label="${T.letra}">
+    <button type="button" data-letra="-1" data-tip="${T.letraMenos}" aria-label="${T.letraMenos}"${actual === 0 ? ' disabled' : ''}>${icono('a-arrow-down')}</button>
+    <button type="button" class="valor-letra" data-letra="0" data-tip="${T.letraNormal}" aria-label="${T.letraValor(Math.round(ESCALAS_LETRA[actual] * 100))}">${Math.round(ESCALAS_LETRA[actual] * 100)} %</button>
+    <button type="button" data-letra="1" data-tip="${T.letraMas}" aria-label="${T.letraMas}"${actual === ESCALAS_LETRA.length - 1 ? ' disabled' : ''}>${icono('a-arrow-up')}</button>
   </div>`;
 }
 
@@ -531,7 +548,7 @@ function pintarReceta(id) {
     pintarNoEncontrada();
     return;
   }
-  document.title = `${receta.titulo} · Mis recetas`;
+  document.title = `${receta.titulo} · ${T.web}`;
 
   const lista = estado.ultimaLista && estado.ultimaLista.includes(id)
     ? estado.ultimaLista
@@ -541,42 +558,43 @@ function pintarReceta(id) {
   const siguiente = estado.porId.get(lista[posicion + 1]);
 
   const etiquetas = [
-    ...receta.comida.map((c) => `<li><a class="etiqueta comida" href="${direccionLista({ q: '', comida: [c], tipo: [] })}" data-tip="Ver todas las recetas de ${escapar(c)}">${escapar(c)}</a></li>`),
-    ...receta.tipo.map((t) => `<li><a class="etiqueta" href="${direccionLista({ q: '', comida: [], tipo: [t] })}" data-tip="Ver todas las recetas de ${escapar(t)}">${escapar(t)}</a></li>`),
+    ...receta.comida.map((c) => `<li><a class="etiqueta comida" href="${direccionLista({ q: '', comida: [c], tipo: [] })}" data-tip="${escapar(T.verDe(nombreCategoria(c)))}">${escapar(nombreCategoria(c))}</a></li>`),
+    ...receta.tipo.map((t) => `<li><a class="etiqueta" href="${direccionLista({ q: '', comida: [], tipo: [t] })}" data-tip="${escapar(T.verDe(nombreCategoria(t)))}">${escapar(nombreCategoria(t))}</a></li>`),
   ].join('');
 
   const puedePantalla = 'wakeLock' in navigator;
-  const editar = `https://github.com/${REPOSITORIO}/edit/${RAMA}/recetas/${receta.id}.md`;
+  const editar = `https://github.com/${REPOSITORIO}/edit/${RAMA}/${lengua === 'ca' && !receta.sinTraducir ? 'recetas-ca' : 'recetas'}/${receta.id}.md`;
   const fechas = receta.creada
-    ? `Añadida el ${fechaLegible(receta.creada)}${receta.modificada && receta.modificada !== receta.creada ? ` · cambiada el ${fechaLegible(receta.modificada)}` : ''}`
+    ? T.fechas(fechaLegible(receta.creada), receta.modificada && receta.modificada !== receta.creada ? fechaLegible(receta.modificada) : '')
     : '';
 
   $('#contenido').innerHTML = `<article class="receta">
     <div class="receta-barra">
-      <a class="boton" href="${estado.direccionLista}" data-volver data-tip="Vuelve a la lista de recetas">${icono('arrow-left')}<span class="rotulo">Recetas</span></a>
+      <a class="boton" href="${estado.direccionLista}" data-volver data-tip="${T.vuelve}">${icono('arrow-left')}<span class="rotulo">${T.recetas}</span></a>
       <div class="herramientas">
-        ${puedePantalla ? `<button type="button" class="boton solo-movil-icono" id="btn-pantalla" aria-pressed="${estado.pantallaEncendida}" data-tip="Mantiene la pantalla encendida mientras cocinas">${icono('lightbulb')}<span class="rotulo">Pantalla encendida</span></button>` : ''}
+        ${puedePantalla ? `<button type="button" class="boton solo-movil-icono" id="btn-pantalla" aria-pressed="${estado.pantallaEncendida}" data-tip="${T.pantallaTip}">${icono('lightbulb')}<span class="rotulo">${T.pantalla}</span></button>` : ''}
         ${botonesLetra()}
         <div class="menu-envoltorio">
-          <button type="button" class="boton solo-movil-icono" id="btn-compartir" aria-expanded="false" aria-controls="menu-compartir" data-tip="Envía, copia el enlace o imprime la receta">${icono('share-2')}<span class="rotulo">Compartir</span></button>
+          <button type="button" class="boton solo-movil-icono" id="btn-compartir" aria-expanded="false" aria-controls="menu-compartir" data-tip="${T.compartirTip}">${icono('share-2')}<span class="rotulo">${T.compartir}</span></button>
           <div class="menu" id="menu-compartir" hidden>
-            ${navigator.share ? `<button type="button" data-compartir="enviar">${icono('smartphone')}Enviar…</button>` : ''}
-            <button type="button" data-compartir="copiar">${icono('link')}Copiar el enlace</button>
-            <button type="button" data-compartir="imprimir">${icono('printer')}Imprimir</button>
+            ${navigator.share ? `<button type="button" data-compartir="enviar">${icono('smartphone')}${T.enviar}</button>` : ''}
+            <button type="button" data-compartir="copiar">${icono('link')}${T.copiar}</button>
+            <button type="button" data-compartir="imprimir">${icono('printer')}${T.imprimir}</button>
           </div>
         </div>
-        <a class="boton solo-icono" href="${editar}" target="_blank" rel="noopener" data-tip="Cambia esta receta en GitHub" aria-label="Cambia esta receta en GitHub">${icono('pencil')}</a>
+        <a class="boton solo-icono" href="${editar}" target="_blank" rel="noopener" data-tip="${T.editar}" aria-label="${T.editar}">${icono('pencil')}</a>
       </div>
     </div>
     <header class="receta-cabecera">
       <h1>${escapar(receta.titulo)}</h1>
-      ${etiquetas ? `<ul class="etiquetas" aria-label="Categorías">${etiquetas}</ul>` : ''}
+      ${etiquetas ? `<ul class="etiquetas" aria-label="${T.categorias}">${etiquetas}</ul>` : ''}
     </header>
-    <div class="receta-cuerpo">${receta.html || `<p class="receta-vacia">Esta receta aún no tiene texto. <a href="${editar}" target="_blank" rel="noopener">Escríbela en GitHub</a>.</p>`}</div>
+    ${receta.sinTraducir ? `<p class="receta-pie">${T.sinTraducir}</p>` : ''}
+    <div class="receta-cuerpo"${receta.sinTraducir ? ' lang="es"' : ''}>${receta.html || `<p class="receta-vacia">${T.sinTexto} <a href="${editar}" target="_blank" rel="noopener">${T.escribela}</a>.</p>`}</div>
     ${fechas ? `<p class="receta-pie">${fechas}</p>` : ''}
-    <nav class="navegacion-recetas" aria-label="Otras recetas">
-      ${anterior ? `<a class="anterior" href="#/receta/${anterior.id}" rel="prev">${icono('chevron-left')}<span><small>Anterior</small><strong>${escapar(anterior.titulo)}</strong></span></a>` : ''}
-      ${siguiente ? `<a class="siguiente" href="#/receta/${siguiente.id}" rel="next"><span><small>Siguiente</small><strong>${escapar(siguiente.titulo)}</strong></span>${icono('chevron-right')}</a>` : ''}
+    <nav class="navegacion-recetas" aria-label="${T.otras}">
+      ${anterior ? `<a class="anterior" href="#/receta/${anterior.id}" rel="prev">${icono('chevron-left')}<span><small>${T.anterior}</small><strong>${escapar(anterior.titulo)}</strong></span></a>` : ''}
+      ${siguiente ? `<a class="siguiente" href="#/receta/${siguiente.id}" rel="next"><span><small>${T.siguiente}</small><strong>${escapar(siguiente.titulo)}</strong></span>${icono('chevron-right')}</a>` : ''}
     </nav>
   </article>`;
 
@@ -587,14 +605,14 @@ function pintarReceta(id) {
 
   if (!localStorage.getItem('mr-pista') && $('.marcable')) {
     localStorage.setItem('mr-pista', '1');
-    setTimeout(() => avisar('Toca un ingrediente o un paso para tacharlo.', 4000), 600);
+    setTimeout(() => avisar(T.pista, 4000), 600);
   }
 }
 
 function pintarNoEncontrada() {
-  document.title = 'No encontrada · Mis recetas';
-  $('#contenido').innerHTML = `<section class="pagina"><h1>No encuentro esa receta</h1>
-    <div class="receta-cuerpo"><p>Puede que haya cambiado de nombre. <a href="#/">Vuelve a la lista</a> y búscala.</p></div></section>`;
+  document.title = `${T.noEncontradaTitulo} · ${T.web}`;
+  $('#contenido').innerHTML = `<section class="pagina"><h1>${T.noEncontrada}</h1>
+    <div class="receta-cuerpo"><p>${T.noEncontradaTexto}</p></div></section>`;
 }
 
 /* ---------------- Cambiar el número de personas ---------------- */
@@ -606,10 +624,10 @@ function pintarNoEncontrada() {
 const MULTIPLICADORES = [0.5, 1, 1.5, 2, 2.5, 3, 4];
 // Números que no son cantidades: porcentajes, temperaturas, tiempos y algún
 // nombre de producto («queso rallado 4 quesos»).
-const NO_ES_CANTIDAD = /^\s*(?:%|º|°|d[ií]as?\b|horas?\b|h\b|minutos?\b|min\b|segundos?\b|quesos\b)/i;
-const ANTES_NO_ES_CANTIDAD = /(?:potencia|programa|tipo|n[º°])\s*$/i;
-const UNIDAD_PESO = /^\s*(?:g|gr|grs|gramos?|mg|dl|cl|ml)\b/i;
-const UNIDAD_GRANDE = /^\s*(?:kg|kilos?|l|litros?)\b/i;
+const NO_ES_CANTIDAD = /^\s*(?:%|º|°|d[ií]as?\b|dies\b|hor[ae]s?\b|h\b|minuts?\b|minutos?\b|min\b|segundos?\b|segons?\b|quesos\b|formatges\b)/i;
+const ANTES_NO_ES_CANTIDAD = /(?:pot[eè]ncia|programa|tipo|tipus|n[º°])\s*$/i;
+const UNIDAD_PESO = /^\s*(?:g|gr|grs|gramos?|grams?|mg|dl|cl|ml)\b/i;
+const UNIDAD_GRANDE = /^\s*(?:kg|kilos?|quilos?|l|litros?|litres?)\b/i;
 const FRACCIONES = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
 
 const porciones = { receta: null, cuerpo: null, modo: null, base: 1, valor: 1 };
@@ -649,7 +667,7 @@ function formatearFactor(factor) {
 // Separa cada número de los ingredientes en su propio elemento, para poder
 // cambiarlo sin tocar el resto del texto.
 function marcarCantidades(li) {
-  if (/\bpor persona\b|\/\s*persona/i.test(li.textContent)) return;
+  if (/\bp[eo]r persona\b|\/\s*persona/i.test(li.textContent)) return;
   const textos = [];
   const recorrido = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
   while (recorrido.nextNode()) textos.push(recorrido.currentNode);
@@ -686,9 +704,9 @@ function marcarCantidades(li) {
   // «Una berenjena»: se le añade el multiplicador al final.
   if (!alguno) {
     const primero = [...li.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-    const inicio = primero && primero.textContent.match(/^(\s*)(medio|media|un|una|uno)\b/i);
+    const inicio = primero && primero.textContent.match(/^(\s*)(medio|media|mig|mitja|un|una|uno)\b/i);
     if (inicio) {
-      if (/^medi/i.test(inicio[2])) {
+      if (/^(?:medi|mig|mitja)/i.test(inicio[2])) {
         const cantidad = document.createElement('span');
         cantidad.className = 'cantidad';
         cantidad.dataset.original = inicio[2];
@@ -728,7 +746,7 @@ function marcarMenciones(cuerpo, base) {
     if (!m) {
       const previo = nodo.previousSibling;
       const r = texto.match(/^(\s*)(\d+)\b/);
-      if (r && Number(r[2]) === base.n && previo && /raciones?:?\s*$/i.test(previo.textContent)) {
+      if (r && Number(r[2]) === base.n && previo && /raci(?:ón|ones|ó|ons):?\s*$/i.test(previo.textContent)) {
         m = r;
         posicion = r[1].length;
       }
@@ -749,10 +767,15 @@ function marcarMenciones(cuerpo, base) {
   }
 }
 
+// «4 personas», «1 persona». En catalán, casi todas las unidades son femeninas
+// en -es; las que no siguen la regla se escriben aquí.
+const SINGULARES = { raciones: 'ración', racions: 'ració', entrepans: 'entrepà' };
 function nombreUnidad(unidad, n) {
-  if (n === 1) return unidad === 'raciones' ? 'ración' : unidad.replace(/s$/, '');
-  if (unidad === 'ración') return 'raciones';
-  return /s$/.test(unidad) ? unidad : `${unidad}s`;
+  const catalan = lengua === 'ca' && !porciones.receta?.sinTraducir;
+  const plural = Object.keys(SINGULARES).find((u) => SINGULARES[u] === unidad)
+    || (/s$/.test(unidad) ? unidad : catalan ? unidad.replace(/a$/, 'e') + 's' : `${unidad}s`);
+  if (n !== 1) return plural;
+  return SINGULARES[plural] || (catalan ? plural.replace(/es$/, 'a').replace(/s$/, '') : plural.replace(/s$/, ''));
 }
 
 function prepararPorciones(receta, cuerpo, direccion) {
@@ -770,10 +793,10 @@ function prepararPorciones(receta, cuerpo, direccion) {
   const control = document.createElement('div');
   control.className = 'porciones';
   control.innerHTML = `<div class="porciones-fila">
-      <span class="porciones-rotulo">${receta.para ? 'Cantidades para' : 'Cantidades'}</span>
-      <div class="grupo-letra grupo-porciones" role="group" aria-label="${receta.para ? 'Número de personas' : 'Multiplicar las cantidades'}">
+      <span class="porciones-rotulo">${receta.para ? T.cantidadesPara : T.cantidades}</span>
+      <div class="grupo-letra grupo-porciones" role="group" aria-label="${receta.para ? T.numeroPersonas : T.multiplicar}">
         <button type="button" data-porciones="-1"></button>
-        <button type="button" class="valor-letra porciones-valor" data-porciones="0" data-tip="Vuelve a las cantidades de la receta"></button>
+        <button type="button" class="valor-letra porciones-valor" data-porciones="0" data-tip="${T.cantidadesNormal}"></button>
         <button type="button" data-porciones="1"></button>
       </div>
     </div>
@@ -781,7 +804,7 @@ function prepararPorciones(receta, cuerpo, direccion) {
 
   // Junto a los ingredientes: bajo su título si hay un solo apartado; si no,
   // al principio de la receta.
-  const titulos = $$('h2, h3, h4', cuerpo).filter((h) => /ingredientes|fórmula/i.test(h.textContent));
+  const titulos = $$('h2, h3, h4', cuerpo).filter((h) => /ingredientes|ingredients|fórmula/i.test(h.textContent));
   if (titulos.length === 1) {
     titulos[0].after(control);
     // Si el título ya dice para cuántos es, el rótulo lo repetiría.
@@ -823,8 +846,8 @@ function actualizarPorciones() {
     const unidad = receta.para.unidad;
     centro.textContent = `${valor} ${nombreUnidad(unidad, valor)}`;
     menos.disabled = valor - pasoPorciones() < 1;
-    menos.setAttribute('aria-label', `Menos ${nombreUnidad(unidad, 2)}`);
-    mas.setAttribute('aria-label', `Más ${nombreUnidad(unidad, 2)}`);
+    menos.setAttribute('aria-label', T.menos(nombreUnidad(unidad, 2)));
+    mas.setAttribute('aria-label', T.mas(nombreUnidad(unidad, 2)));
     menos.dataset.tip = menos.getAttribute('aria-label');
     mas.dataset.tip = mas.getAttribute('aria-label');
   } else {
@@ -832,21 +855,21 @@ function actualizarPorciones() {
     const i = MULTIPLICADORES.indexOf(valor);
     menos.disabled = i <= 0;
     mas.disabled = i >= MULTIPLICADORES.length - 1;
-    menos.setAttribute('aria-label', 'Menos cantidad');
-    mas.setAttribute('aria-label', 'Más cantidad');
-    menos.dataset.tip = 'Menos cantidad';
-    mas.dataset.tip = 'Más cantidad';
+    menos.setAttribute('aria-label', T.menos(T.cantidad));
+    mas.setAttribute('aria-label', T.mas(T.cantidad));
+    menos.dataset.tip = T.menos(T.cantidad);
+    mas.dataset.tip = T.mas(T.cantidad);
   }
   menos.innerHTML = '−';
   mas.innerHTML = '+';
   centro.disabled = factor === 1;
-  centro.setAttribute('aria-label', factor === 1 ? centro.textContent : `${centro.textContent}. Pulsa para volver a la receta original`);
+  centro.setAttribute('aria-label', factor === 1 ? centro.textContent : T.volverOriginal(centro.textContent));
 
   const nota = $('.porciones-nota', control);
   nota.hidden = factor === 1;
   nota.textContent = modo === 'para'
-    ? `La receta original es para ${base} ${nombreUnidad(receta.para.unidad, base)}. Los pasos conservan sus cantidades.`
-    : 'Cantidades multiplicadas. Los pasos conservan las del original.';
+    ? T.notaPara(`${base} ${nombreUnidad(receta.para.unidad, base)}`)
+    : T.notaPor;
 
   // El valor elegido va en la dirección: se conserva al recargar y al compartir.
   const direccion = `#/receta/${receta.id}${factor === 1 ? '' : modo === 'para' ? `?para=${valor}` : `?por=${valor}`}`;
@@ -874,10 +897,10 @@ async function encenderPantalla(encender) {
     try {
       estado.bloqueoPantalla = await navigator.wakeLock.request('screen');
       estado.bloqueoPantalla.addEventListener('release', () => { estado.bloqueoPantalla = null; });
-      if (boton) avisar('La pantalla no se apagará mientras tengas abierta una receta.');
+      if (boton) avisar(T.pantallaSi);
     } catch {
       estado.pantallaEncendida = false;
-      avisar('Este navegador no deja mantener la pantalla encendida ahora.');
+      avisar(T.pantallaNo);
     }
   } else {
     await estado.bloqueoPantalla?.release();
@@ -937,15 +960,17 @@ $('#contenido').addEventListener('click', async (e) => {
   const accion = e.target.closest('[data-compartir]')?.dataset.compartir;
   if (accion) {
     cerrarMenus();
-    const titulo = $('.receta-cabecera h1')?.textContent || 'Mis recetas';
+    const titulo = $('.receta-cabecera h1')?.textContent || T.web;
+    // El enlace lleva la lengua, para que se abra como se está viendo.
+    const enlace = `${location.href}${location.hash.includes('?') ? '&' : '?'}lengua=${lengua}`;
     if (accion === 'enviar') {
-      try { await navigator.share({ title: titulo, url: location.href }); } catch { /* cancelado */ }
+      try { await navigator.share({ title: titulo, url: enlace }); } catch { /* cancelado */ }
     } else if (accion === 'copiar') {
       try {
-        await navigator.clipboard.writeText(location.href);
-        avisar('Enlace copiado.');
+        await navigator.clipboard.writeText(enlace);
+        avisar(T.copiado);
       } catch {
-        avisar('No se ha podido copiar el enlace.');
+        avisar(T.noCopiado);
       }
     } else if (accion === 'imprimir') {
       print();
@@ -981,9 +1006,9 @@ function pintarPagina(clave) {
     pintarNoEncontrada();
     return;
   }
-  document.title = `${pagina.titulo} · Mis recetas`;
+  document.title = `${pagina.titulo} · ${T.web}`;
   $('#contenido').innerHTML = `<section class="pagina">
-    <div class="receta-barra"><a class="boton" href="${estado.direccionLista}" data-tip="Vuelve a la lista de recetas">${icono('arrow-left')}<span class="rotulo">Recetas</span></a></div>
+    <div class="receta-barra"><a class="boton" href="${estado.direccionLista}" data-tip="${T.vuelve}">${icono('arrow-left')}<span class="rotulo">${T.recetas}</span></a></div>
     <h1>${escapar(pagina.titulo)}</h1>
     <div class="receta-cuerpo">${pagina.html}</div>
   </section>`;
@@ -1014,8 +1039,8 @@ function construirMenu() {
     const destino = direccionLista({ q: '', comida: clave === 'comida' ? [categoria] : [], tipo: clave === 'tipo' ? [categoria] : [] });
     return `<li class="rama" data-llave="${escapar(llave)}">
       <div class="rama-fila">
-        <button type="button" class="rama-abrir" aria-expanded="${abierta}" aria-controls="${id}" aria-label="${abierta ? 'Oculta' : 'Muestra'} las recetas de ${escapar(categoria)}" data-tip="${abierta ? 'Oculta' : 'Muestra'} sus recetas">${icono('chevron-right')}</button>
-        <a class="rama-nombre" href="${destino}">${icono(iconos[categoria] || 'utensils')}<span>${escapar(categoria)}</span><span class="cuantas">${recetas.length}</span></a>
+        <button type="button" class="rama-abrir" aria-expanded="${abierta}" aria-controls="${id}" aria-label="${escapar(T.muestraDe(nombreCategoria(categoria), abierta))}" data-tip="${T.muestra(abierta)}">${icono('chevron-right')}</button>
+        <a class="rama-nombre" href="${destino}">${icono(iconos[categoria] || 'utensils')}<span>${escapar(nombreCategoria(categoria))}</span><span class="cuantas">${recetas.length}</span></a>
       </div>
       <div class="plegable${abierta ? ' abierto' : ''}" id="${id}"${abierta ? '' : ' inert'}><div class="plegable-dentro">
         <ul class="hojas">${recetas.map((r) => `<li><a href="#/receta/${r.id}" data-receta="${r.id}">${escapar(r.titulo)}</a></li>`).join('')}</ul>
@@ -1027,12 +1052,16 @@ function construirMenu() {
       <ul class="arbol">${categoriasDe(clave).map((c) => rama(clave, c)).join('')}</ul>
     </section>`;
   menuLateral.innerHTML = `<div class="menu-movil-cabecera">
-      <a class="marca" href="#/"><span class="marca-icono"><svg class="icono"><use href="#i-cooking-pot"/></svg></span><span>Mis recetas</span></a>
-      <button type="button" class="boton-mini" data-cerrar-menu aria-label="Cierra el menú">${icono('x')}</button>
+      <a class="marca" href="#/"><span class="marca-icono"><svg class="icono"><use href="#i-cooking-pot"/></svg></span><span>${T.web}</span></a>
+      <button type="button" class="boton-mini" data-cerrar-menu aria-label="${T.cierraMenu}">${icono('x')}</button>
     </div>
-    <a class="menu-todas" href="#/">${icono('utensils')}<span>Todas las recetas</span><span class="cuantas">${estado.datos.recetas.length}</span></a>
-    ${grupo('comida', 'Comida')}
-    ${grupo('tipo', 'Tipo de plato')}`;
+    <div class="lenguas" role="group" aria-label="${T.lengua}">
+      <button type="button" data-lengua="es" lang="es" aria-pressed="${lengua === 'es'}">Castellano</button>
+      <button type="button" data-lengua="ca" lang="ca" aria-pressed="${lengua === 'ca'}">Català</button>
+    </div>
+    <a class="menu-todas" href="#/">${icono('utensils')}<span>${T.todas}</span><span class="cuantas">${estado.datos.recetas.length}</span></a>
+    ${grupo('comida', T.comida)}
+    ${grupo('tipo', T.tipo)}`;
 }
 
 // Señala en el menú lo que se está viendo: la categoría de la lista o la receta.
@@ -1077,6 +1106,13 @@ botonMenu.addEventListener('click', () => abrirMenuMovil(!menuLateral.classList.
 velo.addEventListener('click', () => abrirMenuMovil(false));
 
 menuLateral.addEventListener('click', (e) => {
+  const botonLengua = e.target.closest('[data-lengua]');
+  if (botonLengua) {
+    localStorage.setItem('mr-lengua', botonLengua.dataset.lengua);
+    sessionStorage.removeItem('mr-lengua-enlace');
+    if (botonLengua.dataset.lengua !== lengua) cambiarLengua(botonLengua.dataset.lengua);
+    return;
+  }
   const abrir = e.target.closest('.rama-abrir');
   if (abrir) {
     const rama = abrir.closest('.rama');
@@ -1086,8 +1122,8 @@ menuLateral.addEventListener('click', (e) => {
     plegable.inert = !abierta;
     abrir.setAttribute('aria-expanded', String(abierta));
     const nombre = rama.dataset.llave.split(':').slice(1).join(':');
-    abrir.setAttribute('aria-label', `${abierta ? 'Oculta' : 'Muestra'} las recetas de ${nombre}`);
-    abrir.dataset.tip = `${abierta ? 'Oculta' : 'Muestra'} sus recetas`;
+    abrir.setAttribute('aria-label', T.muestraDe(nombreCategoria(nombre), abierta));
+    abrir.dataset.tip = T.muestra(abierta);
     if (abierta) ramasAbiertas.add(rama.dataset.llave); else ramasAbiertas.delete(rama.dataset.llave);
     sessionStorage.setItem('mr-ramas', JSON.stringify([...ramasAbiertas]));
     return;
@@ -1106,6 +1142,17 @@ let rutaAnterior = null;
 
 function pintar() {
   const direccion = leerDireccion();
+  if (direccion.lengua) {
+    // La lengua de un enlace se aplica y se quita de la dirección.
+    const [ruta, consulta] = location.hash.split('?');
+    const parametros = new URLSearchParams(consulta);
+    parametros.delete('lengua');
+    history.replaceState(null, '', parametros.size ? `${ruta}?${parametros}` : ruta);
+    if (TEXTOS[direccion.lengua] && direccion.lengua !== lengua) {
+      sessionStorage.setItem('mr-lengua-enlace', direccion.lengua);
+      aplicarLengua(direccion.lengua);
+    }
+  }
   const { ruta } = direccion;
   // Al salir de una receta se suelta la pantalla encendida.
   if (!ruta.startsWith('/receta/') && estado.bloqueoPantalla) {
@@ -1132,23 +1179,82 @@ function pintar() {
 
 addEventListener('hashchange', pintar);
 
+/* ---------------- Cambio de lengua ---------------- */
+
+// Pone los textos fijos, las recetas y el menú en una lengua. La vista la
+// pinta después quien llama.
+function aplicarLengua(nueva) {
+  lengua = nueva;
+  T = TEXTOS[lengua];
+  document.documentElement.lang = lengua;
+  $$('[data-t]').forEach((e) => { e.textContent = T[e.dataset.t]; });
+  $$('[data-t-tip]').forEach((e) => { e.dataset.tip = T[e.dataset.tTip]; });
+  $$('[data-t-rotulo]').forEach((e) => e.setAttribute('aria-label', T[e.dataset.tRotulo]));
+  aplicarTema(document.documentElement.dataset.tema);
+  ajustarAyudaBuscador();
+  if (!estado.original) return;
+
+  const { recetas, paginas, paginasCa } = estado.original;
+  estado.datos = {
+    ...estado.original,
+    // Lo que no está traducido se ve en castellano.
+    recetas: recetas.map((r) => (lengua === 'es' ? r : { ...r, ...r.ca, sinTraducir: !r.ca })),
+    paginas: lengua === 'es' ? paginas : { ...paginas, ...paginasCa },
+  };
+  estado.porId.clear();
+  for (const receta of estado.datos.recetas) {
+    receta._titulo = normalizar(receta.titulo);
+    estado.porId.set(receta.id, receta);
+  }
+  if (lengua !== 'es') estado.datos.recetas.sort((a, b) => a._titulo.localeCompare(b._titulo));
+  estado.ultimaLista = null;
+  $('#contenido-filtros').innerHTML = '';
+  construirMenu();
+}
+
+// Cambia la lengua sin salir de donde se está: se conservan la posición, lo
+// tachado, el número de personas y los filtros.
+function cambiarLengua(nueva) {
+  const alto = scrollY;
+  const marcadas = $$('.receta-cuerpo .casilla').map((c) => c.checked);
+  aplicarLengua(nueva);
+  const direccion = leerDireccion();
+  const { ruta } = direccion;
+  if (ruta === '/') {
+    pintarLista(direccion, { conservarScroll: true });
+  } else if (ruta.startsWith('/receta/')) {
+    pintarReceta(decodeURIComponent(ruta.slice('/receta/'.length)));
+    const casillas = $$('.receta-cuerpo .casilla');
+    if (casillas.length === marcadas.length) {
+      casillas.forEach((c, i) => { if (marcadas[i]) alternarMarca(c.closest('li')); });
+    }
+  } else {
+    pintarPagina(ruta.slice(1));
+  }
+  actualizarMenu(direccion);
+  scrollTo(0, alto);
+  $(`[data-lengua="${lengua}"]`, menuLateral).focus({ preventScroll: true });
+}
+
 /* ---------------- Arranque ---------------- */
 
 async function arrancar() {
+  aplicarLengua(lengua);
   try {
     const respuesta = await fetch('datos/recetas.json', { cache: 'no-cache' });
     if (!respuesta.ok) throw new Error(respuesta.status);
-    estado.datos = await respuesta.json();
+    estado.original = await respuesta.json();
   } catch {
-    $('#contenido').innerHTML = '<div class="sin-resultados"><p>No se han podido cargar las recetas. Comprueba la conexión y vuelve a cargar la página.</p></div>';
+    $('#contenido').innerHTML = `<div class="sin-resultados"><p>${T.sinCarga}</p></div>`;
     return;
   }
-  for (const receta of estado.datos.recetas) {
-    receta._titulo = normalizar(receta.titulo);
-    receta._busqueda = normalizar(`${receta.titulo} ${receta.comida.join(' ')} ${receta.tipo.join(' ')} ${receta.texto}`);
-    estado.porId.set(receta.id, receta);
+  // Se busca en las dos lenguas a la vez, se vea la que se vea.
+  const enCatalan = (c) => estado.original.categorias.ca?.[c] || '';
+  for (const r of estado.original.recetas) {
+    const categorias = [...r.comida, ...r.tipo];
+    r._busqueda = normalizar([r.titulo, ...categorias, r.texto, r.ca?.titulo, ...categorias.map(enCatalan), r.ca?.texto].join(' '));
   }
-  construirMenu();
+  aplicarLengua(lengua);
   pintar();
 }
 

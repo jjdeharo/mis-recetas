@@ -32,6 +32,11 @@ modificada: AAAA-MM-DD
   (lista con `- `), `## Elaboración` (pasos con `1. `, `2. `…) y, si hace
   falta, `## Comentarios`. Un apartado cuyo título dice «Ingredientes» hace que
   la web deje tacharlos; las listas numeradas, que deje marcar los pasos.
+- **Siempre en las dos lenguas**: el original, en castellano, en `recetas/`, y su
+  traducción al catalán en `recetas-ca/`, con el mismo nombre de archivo y solo
+  `titulo` y `para` en la cabecera. Se hace en el mismo trabajo, también al
+  cambiar una receta. `construir.py` avisa si las cifras, los ingredientes o los
+  pasos no coinciden (ADR 8).
 - Al cambiar una receta, se pone la fecha del día en `modificada`. El texto de
   Juanjo no se reescribe sin que lo pida: sus recetas son suyas.
 - Comprobar con `python3 herramientas/construir.py` y `python3 herramientas/pruebas.py`;
@@ -39,11 +44,14 @@ modificada: AAAA-MM-DD
 
 ## La web
 
+- Los textos de la web, en `js/textos.js`, y las páginas, en `paginas/` y
+  `paginas-ca/`: todo cambio, en castellano y en catalán. Una categoría nueva
+  lleva su nombre en catalán en `categorias.json` (`ca`).
 - Una sola página sin dependencias: `index.html`, `css/estilo.css`, `js/app.js`.
   `datos/recetas.json` no se sube: lo genera `construir.py`, en local y en
   GitHub al publicar (ADR 3).
 - Al publicar una versión nueva del código (no al añadir recetas): subir la
-  versión en el pie (`index.html`), en `paginas/creditos.md` y en `VERSION` de
+  versión en el pie (`index.html`), en `paginas/creditos.md` y `paginas-ca/creditos.md` y en `VERSION` de
   `sw.js`, y etiquetar `vX.Y.Z` con sus notas en GitHub.
 - Probar con `probar-web -n chromium,firefox` (escritorio y móvil, los dos
   temas) antes de dar un cambio de aspecto por bueno, y revisar la

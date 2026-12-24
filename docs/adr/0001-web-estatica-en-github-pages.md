@@ -10,7 +10,7 @@ Las recetas estaban en un TiddlyWiki alojado en Tiddlyhost (misrecetas.tiddlyhos
 
 Una web estática de una sola página (HTML, CSS y JavaScript sin bibliotecas), publicada en GitHub Pages desde el repositorio `jjdeharo/mis-recetas`. Las recetas se añaden o cambian de dos formas: pidiéndoselo a la IA, o en GitHub desde el enlace «Añadir receta» o el lápiz de cada receta, que abren el archivo ya preparado. Una acción de GitHub publica cada cambio.
 
-Es una web para Juanjo, en castellano, sin las cinco lenguas de sus aplicaciones para el público: son sus recetas, escritas en castellano.
+Es una web para Juanjo, sin las cinco lenguas de sus aplicaciones para el público: solo castellano, la lengua en que escribe sus recetas, y catalán ([ADR 8](0008-castellano-y-catalan.md)).
 
 ## Alternativas descartadas
 

@@ -167,6 +167,21 @@ a:hover { color: var(--acento-fuerte); }
 }
 .boton[aria-expanded="true"] .insignia { background: var(--acento-texto); color: var(--acento); }
 
+/* ---------- Lengua: los dos botones, en lo alto del menú lateral ---------- */
+
+.lenguas {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .2rem;
+  margin: 0 0 .6rem; padding: .2rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px;
+}
+.lenguas button {
+  min-height: 2.2rem; padding: 0 .5rem; border: 0; border-radius: 999px;
+  background: none; color: var(--texto); font: inherit; font-size: .92rem; cursor: pointer;
+  transition: background-color var(--rapido), color var(--rapido);
+}
+.lenguas button:hover { background: var(--acento-suave); }
+.lenguas button[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); font-weight: 650; }
+
 /* ---------- Plegables con transición (panel de filtros y sus apartados) ---------- */
 
 .plegable {

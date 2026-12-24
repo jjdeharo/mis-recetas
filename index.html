@@ -79,28 +79,28 @@
     <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></symbol>
   </svg>
 
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
   <header class="cabecera">
     <div class="cabecera-fila">
-      <button type="button" id="btn-menu" class="boton solo-icono boton-menu" aria-expanded="false" aria-controls="menu-lateral" aria-label="Abre el menú de categorías" data-tip="Recetas por categoría">
+      <button type="button" id="btn-menu" class="boton solo-icono boton-menu" aria-expanded="false" aria-controls="menu-lateral" aria-label="Abre el menú de categorías" data-tip="Recetas por categoría" data-t-rotulo="abreMenu" data-t-tip="porCategoria">
         <svg class="icono"><use href="#i-menu"/></svg>
       </button>
-      <a class="marca" href="#/" aria-label="Mis recetas: volver a la lista">
+      <a class="marca" href="#/" aria-label="Mis recetas: volver a la lista" data-t-rotulo="webVolver">
         <span class="marca-icono"><svg class="icono"><use href="#i-cooking-pot"/></svg></span>
-        <span class="marca-nombre">Mis recetas</span>
+        <span class="marca-nombre" data-t="web">Mis recetas</span>
       </a>
       <div class="buscador">
         <svg class="icono" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" id="buscar" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente" autocomplete="off" enterkeyhint="search">
-        <button type="button" id="borrar-busqueda" class="boton-mini" aria-label="Borrar la búsqueda" data-tip="Borra la búsqueda" hidden><svg class="icono"><use href="#i-x"/></svg></button>
+        <input type="search" id="buscar" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente" data-t-rotulo="buscarLargo" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="borrar-busqueda" class="boton-mini" aria-label="Borrar la búsqueda" data-tip="Borra la búsqueda" data-t-rotulo="borraBusqueda" data-t-tip="borraBusqueda" hidden><svg class="icono"><use href="#i-x"/></svg></button>
       </div>
-      <nav class="acciones" aria-label="Herramientas">
-        <button type="button" id="btn-filtros" class="boton" aria-expanded="false" aria-controls="panel-filtros" data-tip="Filtra por comida y tipo">
-          <svg class="icono"><use href="#i-sliders-horizontal"/></svg><span class="rotulo">Filtros</span><span class="insignia" id="insignia-filtros" hidden></span>
+      <nav class="acciones" aria-label="Herramientas" data-t-rotulo="herramientas">
+        <button type="button" id="btn-filtros" class="boton" aria-expanded="false" aria-controls="panel-filtros" data-tip="Filtra por comida y tipo" data-t-tip="filtrosAbre">
+          <svg class="icono"><use href="#i-sliders-horizontal"/></svg><span class="rotulo" data-t="filtros">Filtros</span><span class="insignia" id="insignia-filtros" hidden></span>
         </button>
-        <a class="boton" href="#/cantidades" data-tip="Cantidades por persona de arroz, pasta y cuscús">
-          <svg class="icono"><use href="#i-scale"/></svg><span class="rotulo">Cantidades</span>
+        <a class="boton" href="#/cantidades" data-tip="Cantidades por persona de arroz, pasta y cuscús" data-t-tip="cantidadesTip">
+          <svg class="icono"><use href="#i-scale"/></svg><span class="rotulo" data-t="cantidadesPagina">Cantidades</span>
         </a>
         <button type="button" id="btn-tema" class="boton solo-icono" data-tip="Cambia a tema oscuro" aria-label="Cambia a tema oscuro">
           <svg class="icono"><use href="#i-moon"/></svg>
@@ -115,24 +115,24 @@
   </header>
 
   <div class="disposicion">
-    <nav id="menu-lateral" class="menu-lateral" aria-label="Recetas por categoría"></nav>
+    <nav id="menu-lateral" class="menu-lateral" aria-label="Recetas por categoría" data-t-rotulo="porCategoria"></nav>
     <div id="velo" class="velo" hidden></div>
     <main id="contenido" tabindex="-1">
-      <p class="cargando">Cargando recetas…</p>
+      <p class="cargando" data-t="cargando">Cargando recetas…</p>
     </main>
   </div>
 
   <footer class="pie">
     <p>
-      <a href="#/">Mis recetas</a> ·
-      <a href="https://github.com/jjdeharo/mis-recetas/releases" target="_blank" rel="noopener" id="version">v1.2.2</a> ·
+      <a href="#/" data-t="web">Mis recetas</a> ·
+      <a href="https://github.com/jjdeharo/mis-recetas/releases" target="_blank" rel="noopener" id="version">v1.3.0</a> ·
       © 2026 <a href="https://jjdeharo.github.io/" target="_blank" rel="noopener">Juan José de Haro</a> ·
-      Recetas con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+      <span data-t="licencia">Recetas con licencia</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>
     </p>
     <p>
-      <a href="#/ayuda">Cómo añadir recetas</a> ·
-      <a href="#/creditos">Créditos y uso de IA</a> ·
-      <a href="#/privacidad">Privacidad</a>
+      <a href="#/ayuda" data-t="pieAyuda">Cómo añadir recetas</a> ·
+      <a href="#/creditos" data-t="pieCreditos">Créditos y uso de IA</a> ·
+      <a href="#/privacidad" data-t="piePrivacidad">Privacidad</a>
     </p>
   </footer>
 

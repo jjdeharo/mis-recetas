@@ -72,6 +72,27 @@ class PruebasConstruir(unittest.TestCase):
                 receta, _ = construir.leer_receta(ruta)
                 self.assertTrue(receta["titulo"])
 
+    def test_traducciones_fieles(self):
+        for ruta in sorted((construir.RAIZ / "recetas-ca").glob("*.md")):
+            original = construir.RAIZ / "recetas" / ruta.name
+            if not original.exists():
+                continue
+            with self.subTest(receta=ruta.name):
+                traduccion, _ = construir.leer_traduccion(construir.leer_receta(original)[0])
+                self.assertTrue(traduccion["titulo"])
+                self.assertNotIn("<pre", traduccion["html"])
+
+    def test_categorias_traducidas(self):
+        for clave in ("comida", "tipo"):
+            for categoria in construir.CATEGORIAS[clave]:
+                self.assertIn(categoria, construir.CATEGORIAS["ca"])
+
+    def test_receta_sin_traduccion_solo_avisa(self):
+        receta = {"id": "no-existe", "texto": "", "html": "", "para": None}
+        traduccion, avisos = construir.leer_traduccion(receta)
+        self.assertIsNone(traduccion)
+        self.assertEqual(len(avisos), 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

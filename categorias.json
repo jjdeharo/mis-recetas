@@ -34,5 +34,22 @@
     "Pan y masas": "wheat",
     "Salsas, guarniciones y conservas": "amphora",
     "Dulces": "cookie"
+  },
+  "ca": {
+    "Primeros platos": "Primers plats",
+    "Segundos platos": "Segons plats",
+    "Merienda-cena": "Berenar-sopar",
+    "Postres": "Postres",
+    "Arroces": "Arrossos",
+    "Pasta y lasañas": "Pasta i lasanyes",
+    "Huevos": "Ous",
+    "Carnes": "Carns",
+    "Pescado y marisco": "Peix i marisc",
+    "Verduras y patatas": "Verdures i patates",
+    "Sopas y cremas": "Sopes i cremes",
+    "Aperitivos y platos fríos": "Aperitius i plats freds",
+    "Pan y masas": "Pa i masses",
+    "Salsas, guarniciones y conservas": "Salses, guarnicions i conserves",
+    "Dulces": "Dolços"
   }
 }

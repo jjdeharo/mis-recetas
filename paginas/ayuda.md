@@ -6,7 +6,7 @@ Las recetas están guardadas en GitHub, cada una en su propio archivo de texto. 
 
 ## La forma más cómoda: pedírselo a la IA
 
-Dile al asistente la receta tal como la tengas (copiada de una web, dictada o escrita a vuelo) y que la añada a «Mis recetas». La escribe con el formato de las demás, la clasifica y la publica.
+Dile al asistente la receta tal como la tengas (copiada de una web, dictada o escrita a vuelo) y que la añada a «Mis recetas». La escribe con el formato de las demás, la clasifica, la traduce al catalán y la publica en las dos lenguas.
 
 ## Añadir una receta tú mismo
 
@@ -20,6 +20,10 @@ Dile al asistente la receta tal como la tengas (copiada de una web, dictada o es
     - `creada` y `modificada`: la fecha, como año-mes-día.
 4. Pulsa **Commit changes** y, en la ventana que se abre, otra vez **Commit changes**.
 
+## La traducción
+
+Cada receta está en la carpeta `recetas`, en castellano, y su traducción al catalán, en `recetas-ca`, con el mismo nombre de archivo. La traducción solo lleva `titulo` y, si el original lo tiene, `para`; las categorías y las fechas son las del original. Mientras una receta no tiene traducción, se ve en castellano.
+
 ## Cómo se escribe el texto
 
 Es texto normal con unas pocas marcas:
@@ -31,6 +35,6 @@ Es texto normal con unas pocas marcas:
 
 ## Cambiar una receta que ya está
 
-Abre la receta en la web y pulsa el lápiz de arriba a la derecha. Se abre ese archivo en GitHub, listo para cambiarlo. Al terminar, **Commit changes**, como al añadir una. Si cambias algo de verdad, pon la fecha de hoy en `modificada`.
+Abre la receta en la web y pulsa el lápiz de arriba a la derecha. Se abre ese archivo en GitHub, en la lengua en que la estás viendo, listo para cambiarlo. Al terminar, **Commit changes**, como al añadir una. El cambio hay que hacerlo en las dos lenguas. Si cambias algo de verdad, pon la fecha de hoy en `modificada`.
 
 Si algo queda mal escrito, GitHub avisa por correo de que la web no se ha podido poner al día y dice en qué receta y en qué línea está el error. La web sigue mostrando la versión anterior hasta que se corrija.

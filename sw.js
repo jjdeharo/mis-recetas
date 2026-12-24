@@ -5,9 +5,9 @@
 // se sirve la última copia guardada. Así una versión nueva se ve a la primera
 // (ADR 6). Al publicar una versión nueva se cambia VERSION.
 
-const VERSION = 'mis-recetas-v1.2.2';
+const VERSION = 'mis-recetas-v1.3.0';
 const ARCHIVOS = [
-  './', 'index.html', 'css/estilo.css', 'js/app.js', 'datos/recetas.json',
+  './', 'index.html', 'css/estilo.css', 'js/app.js', 'js/textos.js', 'datos/recetas.json',
   'favicon.svg', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png',
 ];
 
