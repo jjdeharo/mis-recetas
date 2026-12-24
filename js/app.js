@@ -8,8 +8,8 @@
 //                    (#/?q=huevos&comida=Postres&tipo=Huevos|Dulces)
 //   #/receta/<id>    una receta
 //   #/<página>       cantidades, ayuda, créditos o privacidad
-// En cualquiera, «lengua=ca» o «lengua=es» la abre en esa lengua: lo llevan los
-// enlaces que se comparten.
+// En cualquiera, «lengua=ca» o «lengua=es» la abre en esa lengua. Los enlaces
+// que se comparten no lo llevan; solo los que se copiaron con la versión 1.3.0.
 // No guarda nada fuera del dispositivo ni se comunica con ningún servicio.
 
 import { TEXTOS } from './textos.js';
@@ -37,7 +37,7 @@ const estado = {
 /* ---------------- Lengua ---------------- */
 // Al principio, la del navegador (catalán, o castellano para las demás). La
 // elegida con los botones se recuerda en el dispositivo. La de un enlace
-// compartido vale solo para esa pestaña: no cambia la elegida (ADR 8).
+// con «lengua=» vale solo para esa pestaña: no cambia la elegida (ADR 8).
 
 let lengua = [sessionStorage.getItem('mr-lengua-enlace'), localStorage.getItem('mr-lengua'),
   /^ca\b/i.test(navigator.language) ? 'ca' : 'es'].find((l) => TEXTOS[l]);
@@ -961,8 +961,8 @@ $('#contenido').addEventListener('click', async (e) => {
   if (accion) {
     cerrarMenus();
     const titulo = $('.receta-cabecera h1')?.textContent || T.web;
-    // El enlace lleva la lengua, para que se abra como se está viendo.
-    const enlace = `${location.href}${location.hash.includes('?') ? '&' : '?'}lengua=${lengua}`;
+    // El enlace va sin la lengua: cada cual lo abre en la suya (ADR 8).
+    const enlace = location.href;
     if (accion === 'enviar') {
       try { await navigator.share({ title: titulo, url: enlace }); } catch { /* cancelado */ }
     } else if (accion === 'copiar') {
