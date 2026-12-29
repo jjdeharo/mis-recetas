@@ -817,10 +817,10 @@ function pasoPorciones() {
   return porciones.base >= 12 ? Math.round(porciones.base / 4) : 1;
 }
 
-// Si los botones saltan de varias en varias (35 croquetas, de 9 en 9), en el
-// centro se puede escribir el número exacto.
+// Si la receta dice para cuántos es, en el centro se puede escribir el número
+// exacto; al multiplicar (×2), el centro vuelve a la cantidad original.
 function seEscribeCantidad() {
-  return porciones.modo === 'para' && pasoPorciones() > 1;
+  return porciones.modo === 'para';
 }
 
 const MAXIMO_PORCIONES = 999;
