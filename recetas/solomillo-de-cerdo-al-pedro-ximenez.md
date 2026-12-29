@@ -43,8 +43,8 @@ Antes de servir:
 
 1. Sacar la carne de la nevera unos 20 minutos antes, secarla con papel de cocina y salpimentarla.
 2. Calentar la salsa en una cazuela hasta que hierva, y bajar el fuego al mínimo. Si está muy espesa, aclararla con un poco de caldo.
-3. Dorar los medallones a fuego fuerte, unos 2 minutos por cada lado, en tandas y sin amontonarlos.
-4. Echar un poco de salsa en la sartén, rascar el fondo para recoger el jugo y devolverla a la cazuela.
+3. Aparte, en una sartén bien caliente con un poco de aceite, dorar los medallones a fuego fuerte, unos 2 minutos por cada lado, en tandas y sin amontonarlos.
+4. Cuando estén todos dorados, echar un poco de salsa en esa sartén, rascar el fondo para recoger el jugo y devolverla a la cazuela.
 5. Pasar los medallones a la salsa y tenerlos unos 4 minutos a fuego muy suave, sin que hierva. Con termómetro, 63 °C en el centro.
 6. Apagar el fuego y dejar reposar 3 minutos antes de servir.
 

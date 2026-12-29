@@ -37,8 +37,8 @@ Abans de servir:
 
 1. Treure la carn de la nevera uns 20 minuts abans, eixugar-la amb paper de cuina i salpebrar-la.
 2. Escalfar la salsa en una cassola fins que bulli, i abaixar el foc al mínim. Si és molt espessa, aclarir-la amb una mica de brou.
-3. Daurar els medallons a foc fort, uns 2 minuts per cada costat, en tandes i sense amuntegar-los.
-4. Tirar una mica de salsa a la paella, rascar el fons per recollir el suc i tornar-la a la cassola.
+3. A part, en una paella ben calenta amb una mica d'oli, daurar els medallons a foc fort, uns 2 minuts per cada costat, en tandes i sense amuntegar-los.
+4. Quan siguin tots daurats, tirar una mica de salsa en aquesta paella, rascar el fons per recollir el suc i tornar-la a la cassola.
 5. Passar els medallons a la salsa i tenir-los uns 4 minuts a foc molt suau, sense que bulli. Amb termòmetre, 63 °C al centre.
 6. Apagar el foc i deixar reposar 3 minuts abans de servir.
 
