@@ -30,10 +30,29 @@ modificada: 2026-12-29
 6. Pasar la salsa por la batidora para que quede fina y devolverla a la sartén.
 7. Añadir los medallones y cocer todo junto unos 4 minutos, hasta que se terminen de hacer.
 
+## Para prepararlo con antelación
+
+El solomillo es muy magro y se endurece si se cuece de más o se recalienta. Por eso se deja hecha la salsa y la carne se hace al momento, en unos 15 minutos.
+
+El día antes:
+
+1. Hacer la salsa entera (pasos 3 a 6) sin haber dorado la carne, con un poco de aceite en la sartén. Dejarla templar y guardarla tapada en la nevera antes de 2 horas.
+2. Dejar los medallones cortados, crudos y sin sal, tapados en la nevera.
+
+Antes de servir:
+
+1. Sacar la carne de la nevera unos 20 minutos antes, secarla con papel de cocina y salpimentarla.
+2. Calentar la salsa en una cazuela hasta que hierva, y bajar el fuego al mínimo. Si está muy espesa, aclararla con un poco de caldo.
+3. Dorar los medallones a fuego fuerte, unos 2 minutos por cada lado, en tandas y sin amontonarlos.
+4. Echar un poco de salsa en la sartén, rascar el fondo para recoger el jugo y devolverla a la cazuela.
+5. Pasar los medallones a la salsa y tenerlos unos 4 minutos a fuego muy suave, sin que hierva. Con termómetro, 63 °C en el centro.
+6. Apagar el fuego y dejar reposar 3 minutos antes de servir.
+
+No conviene dorar la carne el día antes y dejarla a medio hacer: queda cruda por dentro. Si hay que llevarlo todo hecho, guardar los medallones dentro de la salsa y recalentarlos tapados a fuego muy suave, sin que hierva, hasta que estén bien calientes por dentro. Quedarán menos jugosos.
+
 ## Comentarios
 
 - La receta original es para 3 personas, con 1 solomillo, y se hace en unos 30 minutos. Para 8 se tarda algo más.
-- Se puede preparar con antelación.
 - Para acompañar: patatas fritas, patatas paja o arroz blanco.
 - Hay quien añade pasas a la salsa, pero el Pedro Ximénez ya es muy dulce.
 
