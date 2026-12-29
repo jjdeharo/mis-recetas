@@ -791,7 +791,9 @@ function prepararPorciones(receta, cuerpo, direccion) {
       <span class="porciones-rotulo">${receta.para ? T.cantidadesPara : T.cantidades}</span>
       <div class="grupo-letra grupo-porciones" role="group" aria-label="${receta.para ? T.numeroPersonas : T.multiplicar}">
         <button type="button" data-porciones="-1"></button>
-        <button type="button" class="valor-letra porciones-valor" data-porciones="0" data-tip="${T.cantidadesNormal}"></button>
+        ${seEscribeCantidad()
+    ? `<button type="button" class="valor-letra porciones-valor" data-escribir-porciones data-tip="${T.escribirTip}"></button>`
+    : `<button type="button" class="valor-letra porciones-valor" data-porciones="0" data-tip="${T.cantidadesNormal}"></button>`}
         <button type="button" data-porciones="1"></button>
       </div>
     </div>
@@ -813,6 +815,54 @@ function prepararPorciones(receta, cuerpo, direccion) {
 
 function pasoPorciones() {
   return porciones.base >= 12 ? Math.round(porciones.base / 4) : 1;
+}
+
+// Si los botones saltan de varias en varias (35 croquetas, de 9 en 9), en el
+// centro se puede escribir el número exacto.
+function seEscribeCantidad() {
+  return porciones.modo === 'para' && pasoPorciones() > 1;
+}
+
+const MAXIMO_PORCIONES = 999;
+
+function escribirPorciones(centro) {
+  const campo = document.createElement('input');
+  campo.type = 'text';
+  campo.inputMode = 'numeric';
+  campo.enterKeyHint = 'done';
+  campo.autocomplete = 'off';
+  campo.maxLength = String(MAXIMO_PORCIONES).length;
+  campo.className = 'porciones-campo';
+  campo.value = porciones.valor;
+  campo.setAttribute('aria-label', T.cuantas(nombreUnidad(porciones.receta.para.unidad, 2)));
+  ocultarGlobo();
+  centro.hidden = true;
+  centro.before(campo);
+  campo.focus();
+  campo.select();
+
+  let cerrado = false;
+  const cerrar = (guardar, devolverFoco) => {
+    if (cerrado) return;
+    cerrado = true;
+    const n = Number(campo.value);
+    campo.remove();
+    centro.hidden = false;
+    // Vacío o cero: se queda como estaba.
+    if (guardar && n >= 1 && centro.isConnected) {
+      porciones.valor = n;
+      actualizarPorciones();
+    }
+    if (devolverFoco) centro.focus();
+  };
+  campo.addEventListener('input', () => { campo.value = campo.value.replace(/\D/g, ''); });
+  campo.addEventListener('blur', () => cerrar(true, false));
+  campo.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    cerrar(e.key === 'Enter', true);
+  });
 }
 
 function actualizarPorciones() {
@@ -857,14 +907,22 @@ function actualizarPorciones() {
   }
   menos.innerHTML = '−';
   mas.innerHTML = '+';
-  centro.disabled = factor === 1;
-  centro.setAttribute('aria-label', factor === 1 ? centro.textContent : T.volverOriginal(centro.textContent));
+  if (seEscribeCantidad()) {
+    centro.setAttribute('aria-label', T.escribirCantidad(centro.textContent));
+  } else {
+    centro.disabled = factor === 1;
+    centro.setAttribute('aria-label', factor === 1 ? centro.textContent : T.volverOriginal(centro.textContent));
+  }
 
   const nota = $('.porciones-nota', control);
   nota.hidden = factor === 1;
   nota.textContent = modo === 'para'
     ? T.notaPara(`${base} ${nombreUnidad(receta.para.unidad, base)}`)
     : T.notaPor;
+  // Donde el centro sirve para escribir, volver al original va aparte.
+  if (seEscribeCantidad() && factor !== 1) {
+    nota.insertAdjacentHTML('beforeend', ` <button type="button" class="porciones-original" data-porciones="0">${T.volver}</button>`);
+  }
 
   // El valor elegido va en la dirección: se conserva al recargar y al compartir.
   const direccion = `#/receta/${receta.id}${factor === 1 ? '' : modo === 'para' ? `?para=${valor}` : `?por=${valor}`}`;
@@ -922,9 +980,17 @@ $('#contenido').addEventListener('click', async (e) => {
     encenderPantalla(!estado.pantallaEncendida);
     return;
   }
+  const centroPorciones = e.target.closest('[data-escribir-porciones]');
+  if (centroPorciones) {
+    escribirPorciones(centroPorciones);
+    return;
+  }
   const botonPorciones = e.target.closest('[data-porciones]');
   if (botonPorciones) {
+    const volver = botonPorciones.classList.contains('porciones-original');
     cambiarPorciones(Number(botonPorciones.dataset.porciones));
+    // Ese botón desaparece al pulsarlo: el foco pasa al selector.
+    if (volver) $('.porciones-valor')?.focus({ preventScroll: true });
     return;
   }
   const letra = e.target.closest('[data-letra]');
