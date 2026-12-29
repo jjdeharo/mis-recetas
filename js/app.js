@@ -574,14 +574,9 @@ function pintarReceta(id) {
       <div class="herramientas">
         ${puedePantalla ? `<button type="button" class="boton solo-movil-icono" id="btn-pantalla" aria-pressed="${estado.pantallaEncendida}" data-tip="${T.pantallaTip}">${icono('lightbulb')}<span class="rotulo">${T.pantalla}</span></button>` : ''}
         ${botonesLetra()}
-        <div class="menu-envoltorio">
-          <button type="button" class="boton solo-movil-icono" id="btn-compartir" aria-expanded="false" aria-controls="menu-compartir" data-tip="${T.compartirTip}">${icono('share-2')}<span class="rotulo">${T.compartir}</span></button>
-          <div class="menu" id="menu-compartir" hidden>
-            ${navigator.share ? `<button type="button" data-compartir="enviar">${icono('smartphone')}${T.enviar}</button>` : ''}
-            <button type="button" data-compartir="copiar">${icono('link')}${T.copiar}</button>
-            <button type="button" data-compartir="imprimir">${icono('printer')}${T.imprimir}</button>
-          </div>
-        </div>
+        <button type="button" class="boton solo-movil-icono" data-compartir="copiar" data-tip="${T.copiarTip}">${icono('link')}<span class="rotulo">${T.copiar}</span></button>
+        ${navigator.share ? `<button type="button" class="boton solo-movil-icono" data-compartir="enviar" data-tip="${T.enviarTip}">${icono('share-2')}<span class="rotulo">${T.enviar}</span></button>` : ''}
+        <button type="button" class="boton solo-movil-icono" data-compartir="imprimir" data-tip="${T.imprimirTip}">${icono('printer')}<span class="rotulo">${T.imprimir}</span></button>
         <a class="boton solo-icono" href="${editar}" target="_blank" rel="noopener" data-tip="${T.editar}" aria-label="${T.editar}">${icono('pencil')}</a>
       </div>
     </div>
@@ -916,12 +911,6 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-function cerrarMenus() {
-  $$('.menu').forEach((m) => { m.hidden = true; });
-  $$('[aria-controls^="menu-"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-}
-document.addEventListener('click', (e) => { if (!e.target.closest('.menu-envoltorio')) cerrarMenus(); });
-
 $('#contenido').addEventListener('click', async (e) => {
   const marcable = e.target.closest('li.marcable');
   if (marcable && !e.target.closest('a')) {
@@ -948,18 +937,8 @@ $('#contenido').addEventListener('click', async (e) => {
     aplicarLetra();
     return;
   }
-  if (e.target.closest('#btn-compartir')) {
-    const menu = $('#menu-compartir');
-    const abrir = menu.hidden;
-    cerrarMenus();
-    menu.hidden = !abrir;
-    $('#btn-compartir').setAttribute('aria-expanded', String(abrir));
-    if (abrir) $('button', menu).focus();
-    return;
-  }
   const accion = e.target.closest('[data-compartir]')?.dataset.compartir;
   if (accion) {
-    cerrarMenus();
     const titulo = $('.receta-cabecera h1')?.textContent || T.web;
     // El enlace va sin la lengua: cada cual lo abre en la suya (ADR 8).
     const enlace = location.href;
@@ -987,7 +966,6 @@ $('#contenido').addEventListener('change', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    cerrarMenus();
     if (menuLateral.classList.contains('abierto')) abrirMenuMovil(false);
     if (botonFiltros.getAttribute('aria-expanded') === 'true') abrirPanel(false);
   }
@@ -1163,7 +1141,6 @@ function pintar() {
   const volviendoALista = ruta === '/' && rutaAnterior !== null && rutaAnterior !== '/';
 
   conTransicion(() => {
-    cerrarMenus();
     if (ruta === '/') {
       pintarLista(direccion, { restaurarScroll: volviendoALista });
     } else {

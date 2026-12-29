@@ -413,6 +413,118 @@ a.etiqueta:hover { background: var(--acento); border-color: var(--acento); color
 .grupo-letra button:disabled { opacity: .35; cursor: default; background: none; }
 .grupo-letra .valor-letra { min-width: 3.6rem; border-inline: 1px solid var(--borde); font-variant-numeric: tabular-nums; }
 
+@keyframes aparecer-velo { from { opacity: 0; } }
+body.sin-desplazar { overflow: hidden; }
+
+@media (max-width: 999.98px) {
+  .disposicion { display: block; max-width: 72rem; }
+  .boton-menu { display: inline-flex; }
+  .menu-lateral {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+    width: min(20rem, 86vw); max-height: none;
+    padding: .6rem .6rem calc(1.5rem + env(safe-area-inset-bottom));
+    background: var(--fondo); border-right: 1px solid var(--borde); box-shadow: var(--sombra-alta);
+    transform: translateX(-105%); visibility: hidden;
+    transition: transform var(--medio) ease, visibility 0s linear var(--medio);
+  }
+  .menu-lateral.abierto { transform: none; visibility: visible; transition: transform var(--medio) ease; }
+  .menu-movil-cabecera {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .2rem .2rem .7rem; margin-bottom: .4rem; border-bottom: 1px solid var(--borde);
+  }
+  .menu-lateral .rama-nombre, .menu-lateral .menu-todas { padding: .55rem .6rem; }
+  .menu-lateral .hojas a { padding: .45rem .6rem; }
+}
+main:focus { outline: none; }
+.cargando { color: var(--suave); }
+
+/* Lista de recetas */
+
+.lista-cabecera {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
+  margin: 0 0 1rem;
+}
+.recuento { margin: 0; color: var(--suave); }
+.recuento strong { color: var(--texto); }
+.filtros-activos { display: flex; flex-wrap: wrap; gap: .4rem; }
+.filtro-activo {
+  display: inline-flex; align-items: center; gap: .3rem;
+  height: 2rem; padding: 0 .45rem 0 .75rem;
+  border: 1px solid var(--acento); border-radius: 999px;
+  background: var(--acento-suave); color: var(--texto);
+  font: inherit; font-size: .88rem; cursor: pointer;
+}
+.filtro-activo .icono { width: 1rem; height: 1rem; color: var(--acento); }
+.filtro-activo:hover { background: var(--acento); color: var(--acento-texto); }
+.filtro-activo:hover .icono { color: inherit; }
+
+.tarjetas {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .85rem;
+}
+
+.tarjeta {
+  height: 100%;
+  display: flex; flex-direction: column; gap: .45rem;
+  padding: 1rem 1.1rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+  color: var(--texto); text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform var(--rapido), box-shadow var(--rapido), border-color var(--rapido);
+}
+.tarjeta:hover { color: var(--texto); transform: translateY(-2px); box-shadow: var(--sombra-alta); border-color: color-mix(in srgb, var(--acento) 45%, var(--borde)); }
+.tarjeta h2 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.tarjeta .resumen {
+  margin: 0; color: var(--suave); font-size: .92rem; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tarjeta .resumen.pendiente { font-style: italic; }
+.tarjeta .etiquetas { margin-top: auto; }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.etiqueta {
+  display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+  background: var(--superficie-2); border: 1px solid var(--borde);
+  color: var(--suave); font-size: .8rem; text-decoration: none; white-space: nowrap;
+}
+.etiqueta.comida { background: var(--acento-suave); border-color: transparent; color: var(--texto); }
+a.etiqueta { transition: background-color var(--rapido), color var(--rapido); }
+a.etiqueta:hover { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+
+.tarjeta.nueva {
+  align-items: center; justify-content: center; text-align: center;
+  border-style: dashed; box-shadow: none; background: transparent; color: var(--suave);
+  min-height: 7rem;
+}
+.tarjeta.nueva:hover { color: var(--acento); }
+.tarjeta.nueva .icono { width: 1.8rem; height: 1.8rem; }
+
+.sin-resultados {
+  padding: 2.5rem 1rem; text-align: center; color: var(--suave);
+  background: var(--superficie); border: 1px dashed var(--borde); border-radius: var(--radio);
+}
+
+/* ---------- Receta ---------- */
+
+.receta-barra {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin-bottom: 1rem;
+}
+.receta-barra .herramientas { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-left: auto; }
+
+.grupo-letra {
+  display: inline-flex; align-items: center; height: 2.6rem;
+  border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); overflow: hidden;
+}
+.grupo-letra button {
+  height: 100%; min-width: 2.6rem; padding: 0 .6rem; border: 0; background: none;
+  color: var(--texto); font: inherit; font-size: .9rem; cursor: pointer;
+  transition: background-color var(--rapido);
+}
+.grupo-letra button:hover { background: var(--acento-suave); }
+.grupo-letra button:disabled { opacity: .35; cursor: default; background: none; }
+.grupo-letra .valor-letra { min-width: 3.6rem; border-inline: 1px solid var(--borde); font-variant-numeric: tabular-nums; }
+
 .menu-envoltorio { position: relative; }
 .menu {
   position: absolute; right: 0; top: calc(100% + .4rem); z-index: 30;
@@ -598,11 +710,18 @@ li.marcable:has(> .casilla:focus-visible) { outline: 3px solid var(--acento); ou
 
 /* ---------- Móvil ---------- */
 
+/* Los botones de la receta, solo con el icono cuando los rótulos no caben en una fila */
+@media (max-width: 1220px) {
+  .receta-barra .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .receta-barra .boton { padding: 0 .75rem; }
+  .receta-barra .boton.solo-movil-icono { width: 2.6rem; padding: 0; }
+}
+
 @media (max-width: 760px) {
   .cabecera-fila { gap: .45rem; padding: .5rem .6rem; }
   .cabecera-fila > .marca { display: none; }
   .buscador { height: 2.5rem; }
-  .acciones .rotulo, .receta-barra .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .acciones .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .acciones .boton, .boton-menu { width: 2.5rem; height: 2.5rem; padding: 0; }
   .acciones .insignia { position: absolute; top: -.3rem; right: -.3rem; min-width: 1.15rem; height: 1.15rem; font-size: .68rem; }
   .disposicion { padding: 0 .75rem; }
@@ -610,8 +729,8 @@ li.marcable:has(> .casilla:focus-visible) { outline: 3px solid var(--acento); ou
   .receta-cuerpo { padding: 1rem 1rem 1.25rem; }
   .receta-cuerpo.con-lateral { display: block; }
   .receta-cuerpo.con-lateral .lateral { position: static; max-height: none; margin: .25rem 0 .5rem; }
-  .receta-barra .boton { padding: 0 .75rem; }
-  .receta-barra .boton.solo-movil-icono { width: 2.6rem; padding: 0; }
+  .receta-barra .herramientas { display: contents; }
+  .receta-barra { gap: .35rem; }
   .navegacion-recetas a { padding: .7rem .8rem; }
   .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 .4rem .6rem; gap: 0 .25rem; }
   .opcion label { padding: .45rem .35rem; gap: .45rem; font-size: .95rem; }
