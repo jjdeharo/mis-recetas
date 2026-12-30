@@ -31,6 +31,22 @@ para: 35 croquetes
 7. Formar les croquetes i passar-les per ou batut i pa ratllat.
 8. Fregir-les amb oli abundant a 180 °C, en tandes de 5 o 6, uns 2 minuts, fins que es daurin, i escórrer-les sobre paper de cuina.
 
+## Ingredients si la beixamel és comprada
+
+Substitueix la llet, el brou i una part de la mantega i la farina. La resta no canvia.
+
+- 750 ml de beixamel comprada
+- 40 g de mantega
+- 45 g de farina
+
+## Elaboració amb la beixamel comprada
+
+1. Sofregir la ceba amb la mantega i ofegar-hi la carn, com a la recepta.
+2. Tirar-hi la farina i remenar 2 minuts. Cal perquè la beixamel comprada és més clara que la massa de croquetes.
+3. Afegir-hi la beixamel a poc a poc, sense deixar de remenar perquè no surtin grumolls.
+4. Coure a foc mitjà-baix uns 10 minuts, fins que la massa se separi de les parets. Si encara és tova, deixar-la uns minuts més.
+5. Tastar-la abans de posar-hi sal, perquè la beixamel comprada ja en porta, i continuar igual des del refredament.
+
 ## Comentaris
 
 - La pilota ja porta pa i ou, i espesseix: si se n'hi posa molta, abaixar la farina a 75 g.
