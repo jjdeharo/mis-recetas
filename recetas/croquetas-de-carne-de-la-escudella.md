@@ -38,21 +38,29 @@ modificada: 2026-12-30
 7. Formar las croquetas y pasarlas por huevo batido y pan rallado.
 8. Freírlas en aceite abundante a 180 °C, en tandas de 5 o 6, unos 2 minutos, hasta que se doren, y escurrirlas sobre papel de cocina.
 
-## Ingredientes si la bechamel es comprada
+## Ingredientes con bechamel comprada, para unas 35 croquetas
 
-Sustituye a la leche, al caldo y a parte de la mantequilla y la harina. Lo demás no cambia.
-
-- 750 ml de bechamel comprada
-- 40 g de mantequilla
+- 400 g de carne de la escudella ya limpia, sin huesos, piel ni ternillas (ternera, pollo, cerdo, pilota y un poco de butifarra negra)
+- 1 cebolla mediana
+- 40 g de mantequilla, o mitad mantequilla y mitad aceite de oliva
 - 45 g de harina
+- 750 ml de bechamel comprada
+- Nuez moscada
+- Sal y pimienta
+- 3 huevos, para rebozar
+- Pan rallado
+- Aceite para freír
 
-## Elaboración con la bechamel comprada
+## Elaboración con bechamel comprada
 
-1. Pochar la cebolla en la mantequilla y rehogar la carne, como en la receta.
-2. Echar la harina y remover 2 minutos. Hace falta porque la bechamel comprada es más clara que la masa de croquetas.
-3. Añadir la bechamel poco a poco, sin dejar de remover para que no salgan grumos.
-4. Cocer a fuego medio-bajo unos 10 minutos, hasta que la masa se despegue de las paredes. Si sigue blanda, dejarla unos minutos más.
-5. Probar antes de poner sal, porque la bechamel comprada ya la lleva, y seguir igual desde el enfriado.
+1. Picar la carne muy fina, a cuchillo o con golpes cortos de picadora, sin hacerla puré.
+2. Pochar la cebolla, muy picada, en la mantequilla a fuego suave, unos 10 minutos. Añadir la carne y rehogarla 2 minutos.
+3. Echar la harina y remover 2 minutos. Hace falta porque la bechamel comprada es más clara que la masa de croquetas.
+4. Añadir la bechamel poco a poco, sin dejar de remover para que no salgan grumos. Cocer a fuego medio-bajo unos 10 minutos, hasta que la masa se despegue de las paredes. Si sigue blanda, dejarla unos minutos más.
+5. Probar y sazonar al final con sal, pimienta y nuez moscada, porque la bechamel comprada y la carne ya llevan sal.
+6. Pasar la masa a una fuente y taparla con film tocando la superficie. Cuando se temple, dejarla en la nevera al menos 4 horas, mejor toda la noche.
+7. Formar las croquetas y pasarlas por huevo batido y pan rallado.
+8. Freírlas en aceite abundante a 180 °C, en tandas de 5 o 6, unos 2 minutos, hasta que se doren, y escurrirlas sobre papel de cocina.
 
 ## Comentarios
 

@@ -31,21 +31,29 @@ para: 35 croquetes
 7. Formar les croquetes i passar-les per ou batut i pa ratllat.
 8. Fregir-les amb oli abundant a 180 °C, en tandes de 5 o 6, uns 2 minuts, fins que es daurin, i escórrer-les sobre paper de cuina.
 
-## Ingredients si la beixamel és comprada
+## Ingredients amb beixamel comprada, per a unes 35 croquetes
 
-Substitueix la llet, el brou i una part de la mantega i la farina. La resta no canvia.
-
-- 750 ml de beixamel comprada
-- 40 g de mantega
+- 400 g de carn d'olla ja neta, sense ossos, pell ni tendrums (vedella, pollastre, porc, pilota i una mica de botifarra negra)
+- 1 ceba mitjana
+- 40 g de mantega, o meitat mantega i meitat oli d'oliva
 - 45 g de farina
+- 750 ml de beixamel comprada
+- Nou moscada
+- Sal i pebre
+- 3 ous, per arrebossar
+- Pa ratllat
+- Oli per fregir
 
-## Elaboració amb la beixamel comprada
+## Elaboració amb beixamel comprada
 
-1. Sofregir la ceba amb la mantega i ofegar-hi la carn, com a la recepta.
-2. Tirar-hi la farina i remenar 2 minuts. Cal perquè la beixamel comprada és més clara que la massa de croquetes.
-3. Afegir-hi la beixamel a poc a poc, sense deixar de remenar perquè no surtin grumolls.
-4. Coure a foc mitjà-baix uns 10 minuts, fins que la massa se separi de les parets. Si encara és tova, deixar-la uns minuts més.
-5. Tastar-la abans de posar-hi sal, perquè la beixamel comprada ja en porta, i continuar igual des del refredament.
+1. Picar la carn ben fina, a ganivet o amb cops curts de picadora, sense fer-ne puré.
+2. Sofregir la ceba, ben picada, amb la mantega a foc suau, uns 10 minuts. Afegir-hi la carn i ofegar-la 2 minuts.
+3. Tirar-hi la farina i remenar 2 minuts. Cal perquè la beixamel comprada és més clara que la massa de croquetes.
+4. Afegir-hi la beixamel a poc a poc, sense deixar de remenar perquè no surtin grumolls. Coure a foc mitjà-baix uns 10 minuts, fins que la massa se separi de les parets. Si encara és tova, deixar-la uns minuts més.
+5. Tastar i assaonar al final amb sal, pebre i nou moscada, perquè la beixamel comprada i la carn ja porten sal.
+6. Passar la massa a una plata i tapar-la amb film tocant la superfície. Quan es temperi, deixar-la a la nevera almenys 4 hores, millor tota la nit.
+7. Formar les croquetes i passar-les per ou batut i pa ratllat.
+8. Fregir-les amb oli abundant a 180 °C, en tandes de 5 o 6, uns 2 minuts, fins que es daurin, i escórrer-les sobre paper de cuina.
 
 ## Comentaris
 
