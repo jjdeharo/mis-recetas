@@ -38,11 +38,11 @@ El solomillo es muy magro y se endurece si se cuece de más o se recalienta. Por
 El día antes:
 
 1. Hacer la salsa entera (pasos 3 a 6) sin haber dorado la carne, con un poco de aceite en la sartén. Dejarla templar y guardarla tapada en la nevera antes de 2 horas.
-2. Dejar los medallones cortados, crudos y sin sal, tapados en la nevera.
+2. Dejar los solomillos enteros, crudos y sin sal, tapados en la nevera.
 
 Antes de servir:
 
-1. Sacar la carne de la nevera unos 20 minutos antes, secarla con papel de cocina y salpimentarla.
+1. Sacar la carne de la nevera unos 20 minutos antes, cortarla en medallones de unos 3 cm, secarla con papel de cocina y salpimentarla.
 2. Calentar la salsa en una cazuela hasta que hierva, y bajar el fuego al mínimo. Si está muy espesa, aclararla con un poco de caldo.
 3. Aparte, en una sartén bien caliente con un poco de aceite, dorar los medallones a fuego fuerte, unos 2 minutos por cada lado, en tandas y sin amontonarlos.
 4. Cuando estén todos dorados, echar un poco de salsa en esa sartén, rascar el fondo para recoger el jugo y devolverla a la cazuela.

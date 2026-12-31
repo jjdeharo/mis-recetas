@@ -32,11 +32,11 @@ El filet és molt magre i s'endureix si es cou massa o es torna a escalfar. Per 
 El dia abans:
 
 1. Fer la salsa sencera (passos 3 a 6) sense haver daurat la carn, amb una mica d'oli a la paella. Deixar-la temperar i guardar-la tapada a la nevera abans de 2 hores.
-2. Deixar els medallons tallats, crus i sense sal, tapats a la nevera.
+2. Deixar els filets sencers, crus i sense sal, tapats a la nevera.
 
 Abans de servir:
 
-1. Treure la carn de la nevera uns 20 minuts abans, eixugar-la amb paper de cuina i salpebrar-la.
+1. Treure la carn de la nevera uns 20 minuts abans, tallar-la en medallons d'uns 3 cm, eixugar-la amb paper de cuina i salpebrar-la.
 2. Escalfar la salsa en una cassola fins que bulli, i abaixar el foc al mínim. Si és molt espessa, aclarir-la amb una mica de brou.
 3. A part, en una paella ben calenta amb una mica d'oli, daurar els medallons a foc fort, uns 2 minuts per cada costat, en tandes i sense amuntegar-los.
 4. Quan siguin tots daurats, tirar una mica de salsa en aquesta paella, rascar el fons per recollir el suc i tornar-la a la cassola.
