@@ -25,6 +25,9 @@ modificada: AAAA-MM-DD
 - `para`: para cuántos es, un número y una palabra («4 personas», «32
   empanadillas»). Con él, la web deja cambiar el número de personas; sin él,
   solo multiplicar. Ponlo siempre que la receta lo diga.
+- `segun`, opcional y solo junto a `para`: cuántas piezas lleva del ingrediente
+  principal («3 solomillos»). Añade un segundo selector para ajustar las
+  cantidades por piezas. En las dos lenguas, con el mismo número.
 - `comida` y `tipo`, de las de `categorias.json`; una nueva solo si no encaja
   ninguna, y entonces se añade también allí, con su icono de Lucide en
   `iconos` (y el símbolo en `index.html`). Pueden faltar.
@@ -34,7 +37,7 @@ modificada: AAAA-MM-DD
   la web deje tacharlos; las listas numeradas, que deje marcar los pasos.
 - **Siempre en las dos lenguas**: el original, en castellano, en `recetas/`, y su
   traducción al catalán en `recetas-ca/`, con el mismo nombre de archivo y solo
-  `titulo` y `para` en la cabecera. Se hace en el mismo trabajo, también al
+  `titulo`, `para` y `segun` en la cabecera. Se hace en el mismo trabajo, también al
   cambiar una receta. `construir.py` avisa si las cifras, los ingredientes o los
   pasos no coinciden (ADR 8).
 - Al cambiar una receta, se pone la fecha del día en `modificada`. El texto de

@@ -17,6 +17,7 @@ Digues a l'assistent la recepta tal com la tinguis (copiada d'un web, dictada o 
     - `comida`: un o més de Primeros platos, Segundos platos, Merienda-cena i Postres, en castellà. Cadascun a la seva línia, començant per dos espais i un guió. Es pot treure si no encaixa en cap.
     - `tipo`: un o més dels que surten a «Filtres», amb el nom en castellà, com Huevos, Carnes o Dulces. Si en poses un de nou, s'afegeix sol als filtres.
     - `para`: per a quants és, amb un número i una paraula: `4 personas`, `32 empanadillas`. Serveix per poder canviar el nombre de persones al web. Si no es posa, el web només deixa multiplicar les quantitats.
+    - `segun`: si vols poder ajustar la recepta també pel seu ingredient principal, quantes peces porta: `3 solomillos`. Només funciona si hi ha `para`, i es pot treure.
     - `creada` i `modificada`: la data, com a any-mes-dia.
 4. Prem **Commit changes** i, a la finestra que s'obre, una altra vegada **Commit changes**.
 

@@ -111,6 +111,9 @@ def leer_receta(ruta):
     for campo in ("creada", "modificada"):
         comprobar_fecha(datos.get(campo, ""), campo, nombre)
     para = leer_para(datos.get("para"), nombre)
+    segun = leer_para(datos.get("segun"), nombre, "segun", "3 solomillos")
+    if segun and not para:
+        raise ErrorReceta(f"{nombre}: «segun» necesita también «para»")
     avisos = [
         f"{nombre}: la categoría «{c}» no está en categorias.json (se mostrará igual, al final)"
         for campo in ("comida", "tipo") for c in datos[campo] if c not in CATEGORIAS[campo]
@@ -122,6 +125,7 @@ def leer_receta(ruta):
         "comida": datos["comida"],
         "tipo": datos["tipo"],
         "para": para,
+        "segun": segun,
         "creada": datos.get("creada", ""),
         "modificada": datos.get("modificada", datos.get("creada", "")),
         "resumen": resumen_ingredientes(html),
@@ -131,12 +135,12 @@ def leer_receta(ruta):
     return receta, avisos
 
 
-def leer_para(valor, nombre):
+def leer_para(valor, nombre, campo="para", ejemplo="4 personas"):
     if not valor:
         return None
     trozos = re.match(r"^(\d+)\s+(\S.*)$", valor)
     if not trozos:
-        raise ErrorReceta(f"{nombre}: «para» debe ser un número y una palabra, como «para: 4 personas», no «{valor}»")
+        raise ErrorReceta(f"{nombre}: «{campo}» debe ser un número y una palabra, como «{campo}: {ejemplo}», no «{valor}»")
     return {"n": int(trozos.group(1)), "unidad": trozos.group(2).strip()}
 
 
@@ -159,6 +163,7 @@ def leer_traduccion(receta, carpeta="recetas-ca"):
     traduccion = {
         "titulo": datos["titulo"],
         "para": leer_para(datos.get("para"), nombre),
+        "segun": leer_para(datos.get("segun"), nombre, "segun", "3 solomillos"),
         "resumen": resumen_ingredientes(html),
         "texto": texto_plano(html),
         "html": html,
@@ -168,8 +173,9 @@ def leer_traduccion(receta, carpeta="recetas-ca"):
         avisos.append(f"{nombre}: las cifras no coinciden con las del original")
     if html.count("<li>") != receta["html"].count("<li>"):
         avisos.append(f"{nombre}: no tiene los mismos ingredientes o pasos que el original")
-    if (traduccion["para"] or {}).get("n") != (receta["para"] or {}).get("n"):
-        avisos.append(f"{nombre}: «para» no coincide con el del original")
+    for campo in ("para", "segun"):
+        if (traduccion[campo] or {}).get("n") != (receta.get(campo) or {}).get("n"):
+            avisos.append(f"{nombre}: «{campo}» no coincide con el del original")
     return traduccion, avisos
 
 

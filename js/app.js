@@ -180,6 +180,8 @@ function leerDireccion() {
     // En una receta: para cuántas personas (para=4) o por cuánto se
     // multiplica (por=2) si la receta no dice para cuántos es.
     para: Number(parametros.get('para')) || null,
+    // Por cuántas piezas del ingrediente principal (segun=4 solomillos).
+    segun: Number(parametros.get('segun')) || null,
     por: Number(parametros.get('por')) || null,
     lengua: parametros.get('lengua'),
   };
@@ -615,6 +617,8 @@ function pintarNoEncontrada() {
 // los apartados de ingredientes; los pasos conservan los del original y se
 // dice en una nota. Si la receta dice para cuántos es (campo «para»), se
 // elige el número de personas o de piezas; si no, se multiplica (×½, ×2…).
+// Con el campo «segun» («3 solomillos») hay además un segundo selector, por
+// piezas del ingrediente principal: al mover uno, el otro se ajusta.
 
 const MULTIPLICADORES = [0.5, 1, 1.5, 2, 2.5, 3, 4];
 // Números que no son cantidades: porcentajes, temperaturas, tiempos y algún
@@ -625,7 +629,7 @@ const UNIDAD_PESO = /^\s*(?:g|gr|grs|gramos?|grams?|mg|dl|cl|ml)\b/i;
 const UNIDAD_GRANDE = /^\s*(?:kg|kilos?|quilos?|l|litros?|litres?)\b/i;
 const FRACCIONES = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
 
-const porciones = { receta: null, cuerpo: null, modo: null, base: 1, valor: 1 };
+const porciones = { receta: null, cuerpo: null, modo: null, base: 1, valor: 1, guia: 'para' };
 
 function leerNumero(texto) {
   if (FRACCIONES[texto]) return FRACCIONES[texto];
@@ -783,7 +787,12 @@ function prepararPorciones(receta, cuerpo, direccion) {
   porciones.cuerpo = cuerpo;
   porciones.modo = receta.para ? 'para' : 'por';
   porciones.base = receta.para ? receta.para.n : 1;
+  porciones.guia = 'para';
   porciones.valor = receta.para ? (direccion.para || receta.para.n) : (MULTIPLICADORES.includes(direccion.por) ? direccion.por : 1);
+  if (receta.para && receta.segun && direccion.segun) {
+    porciones.guia = 'segun';
+    porciones.valor = direccion.segun;
+  }
 
   const control = document.createElement('div');
   control.className = 'porciones';
@@ -796,6 +805,14 @@ function prepararPorciones(receta, cuerpo, direccion) {
     : `<button type="button" class="valor-letra porciones-valor" data-porciones="0" data-tip="${T.cantidadesNormal}"></button>`}
         <button type="button" data-porciones="1"></button>
       </div>
+      ${receta.para && receta.segun ? `<div class="porciones-segun">
+        <span class="porciones-rotulo">${T.cantidadesCon}</span>
+        <div class="grupo-letra grupo-porciones" data-guia="segun" role="group" aria-label="${T.cuantas(escapar(nombreUnidad(receta.segun.unidad, 2)))}">
+          <button type="button" data-porciones="-1"></button>
+          <button type="button" class="valor-letra porciones-valor" data-escribir-porciones data-tip="${T.escribirTip}"></button>
+          <button type="button" data-porciones="1"></button>
+        </div>
+      </div>` : ''}
     </div>
     <p class="porciones-nota" aria-live="polite" hidden></p>`;
 
@@ -813,8 +830,36 @@ function prepararPorciones(receta, cuerpo, direccion) {
   actualizarPorciones();
 }
 
-function pasoPorciones() {
-  return porciones.base >= 12 ? Math.round(porciones.base / 4) : 1;
+function pasoPorciones(guia) {
+  const { n } = porciones.receta[guia];
+  return n >= 12 ? Math.round(n / 4) : 1;
+}
+
+function factorPorciones() {
+  const { receta, modo, guia, valor } = porciones;
+  return modo === 'para' ? valor / receta[guia].n : valor;
+}
+
+// Valor de un selector: exacto en el que se ha movido; en el otro, el que
+// sale de la proporción (puede tener decimales).
+function valorGuia(guia) {
+  return guia === porciones.guia ? porciones.valor : factorPorciones() * porciones.receta[guia].n;
+}
+
+// Las personas van enteras; las piezas, en cuartos, como en los ingredientes.
+function textoGuia(guia) {
+  const { unidad } = porciones.receta[guia];
+  const valor = valorGuia(guia);
+  if (guia === 'para') {
+    const n = Math.max(1, Math.round(valor));
+    return `${n} ${nombreUnidad(unidad, n)}`;
+  }
+  const texto = formatearCantidad(valor, false);
+  return `${texto} ${nombreUnidad(unidad, texto === '1' ? 1 : 2)}`;
+}
+
+function guiaDe(elemento) {
+  return elemento.closest('[data-guia]')?.dataset.guia || 'para';
 }
 
 // Si la receta dice para cuántos es, en el centro se puede escribir el número
@@ -826,6 +871,7 @@ function seEscribeCantidad() {
 const MAXIMO_PORCIONES = 999;
 
 function escribirPorciones(centro) {
+  const guia = guiaDe(centro);
   const campo = document.createElement('input');
   campo.type = 'text';
   campo.inputMode = 'numeric';
@@ -833,8 +879,9 @@ function escribirPorciones(centro) {
   campo.autocomplete = 'off';
   campo.maxLength = String(MAXIMO_PORCIONES).length;
   campo.className = 'porciones-campo';
-  campo.value = porciones.valor;
-  campo.setAttribute('aria-label', T.cuantas(nombreUnidad(porciones.receta.para.unidad, 2)));
+  campo.value = Math.max(1, Math.round(valorGuia(guia)));
+  const inicial = campo.value;
+  campo.setAttribute('aria-label', T.cuantas(nombreUnidad(porciones.receta[guia].unidad, 2)));
   ocultarGlobo();
   centro.hidden = true;
   centro.before(campo);
@@ -848,8 +895,9 @@ function escribirPorciones(centro) {
     const n = Number(campo.value);
     campo.remove();
     centro.hidden = false;
-    // Vacío o cero: se queda como estaba.
-    if (guardar && n >= 1 && centro.isConnected) {
+    // Vacío, cero o sin cambios: se queda como estaba.
+    if (guardar && n >= 1 && campo.value !== inicial && centro.isConnected) {
+      porciones.guia = guia;
       porciones.valor = n;
       actualizarPorciones();
     }
@@ -866,8 +914,8 @@ function escribirPorciones(centro) {
 }
 
 function actualizarPorciones() {
-  const { receta, cuerpo, modo, base, valor } = porciones;
-  const factor = modo === 'para' ? valor / base : valor;
+  const { receta, cuerpo, modo, base, valor, guia } = porciones;
+  const factor = factorPorciones();
   const control = $('.porciones', cuerpo);
   if (!control) return;
 
@@ -875,7 +923,7 @@ function actualizarPorciones() {
     if (factor === 1) {
       cantidad.textContent = cantidad.dataset.original;
     } else if (cantidad.classList.contains('mencion')) {
-      cantidad.textContent = cantidad.dataset.palabra ? `${valor} ${nombreUnidad(receta.para.unidad, valor)}` : String(valor);
+      cantidad.textContent = cantidad.dataset.palabra ? textoGuia('para') : String(Math.max(1, Math.round(valorGuia('para'))));
     } else {
       cantidad.textContent = formatearCantidad(Number(cantidad.dataset.valor) * factor, cantidad.dataset.peso || false);
     }
@@ -886,11 +934,31 @@ function actualizarPorciones() {
     marca.textContent = formatearFactor(factor);
   }
 
-  const [menos, centro, mas] = $$('.grupo-porciones button', control);
+  for (const grupo of $$('.grupo-porciones', control)) pintarSelector(grupo, factor);
+
+  const nota = $('.porciones-nota', control);
+  nota.hidden = factor === 1;
+  nota.textContent = modo === 'para'
+    ? T.notaPara(`${base} ${nombreUnidad(receta.para.unidad, base)}`)
+    : T.notaPor;
+  // Donde el centro sirve para escribir, volver al original va aparte.
+  if (seEscribeCantidad() && factor !== 1) {
+    nota.insertAdjacentHTML('beforeend', ` <button type="button" class="porciones-original" data-porciones="0">${T.volver}</button>`);
+  }
+
+  // El valor elegido va en la dirección: se conserva al recargar y al compartir.
+  const direccion = `#/receta/${receta.id}${factor === 1 ? '' : modo === 'para' ? `?${guia}=${valor}` : `?por=${valor}`}`;
+  if (location.hash !== direccion) history.replaceState(null, '', direccion);
+}
+
+function pintarSelector(grupo, factor) {
+  const { receta, modo, valor } = porciones;
+  const [menos, centro, mas] = $$('button', grupo);
   if (modo === 'para') {
-    const unidad = receta.para.unidad;
-    centro.textContent = `${valor} ${nombreUnidad(unidad, valor)}`;
-    menos.disabled = valor - pasoPorciones() < 1;
+    const guia = guiaDe(grupo);
+    const { unidad } = receta[guia];
+    centro.textContent = textoGuia(guia);
+    menos.disabled = siguientePorcion(guia, -1) < 1;
     menos.setAttribute('aria-label', T.menos(nombreUnidad(unidad, 2)));
     mas.setAttribute('aria-label', T.mas(nombreUnidad(unidad, 2)));
     menos.dataset.tip = menos.getAttribute('aria-label');
@@ -913,27 +981,24 @@ function actualizarPorciones() {
     centro.disabled = factor === 1;
     centro.setAttribute('aria-label', factor === 1 ? centro.textContent : T.volverOriginal(centro.textContent));
   }
-
-  const nota = $('.porciones-nota', control);
-  nota.hidden = factor === 1;
-  nota.textContent = modo === 'para'
-    ? T.notaPara(`${base} ${nombreUnidad(receta.para.unidad, base)}`)
-    : T.notaPor;
-  // Donde el centro sirve para escribir, volver al original va aparte.
-  if (seEscribeCantidad() && factor !== 1) {
-    nota.insertAdjacentHTML('beforeend', ` <button type="button" class="porciones-original" data-porciones="0">${T.volver}</button>`);
-  }
-
-  // El valor elegido va en la dirección: se conserva al recargar y al compartir.
-  const direccion = `#/receta/${receta.id}${factor === 1 ? '' : modo === 'para' ? `?para=${valor}` : `?por=${valor}`}`;
-  if (location.hash !== direccion) history.replaceState(null, '', direccion);
 }
 
-function cambiarPorciones(paso) {
+// Las personas parten del número que se ve; las piezas con fracción (1¾) van
+// al entero siguiente o al anterior.
+function siguientePorcion(guia, paso) {
+  const valor = guia === 'para' ? Math.max(1, Math.round(valorGuia(guia))) : Math.round(valorGuia(guia) * 4) / 4;
+  if (!Number.isInteger(valor)) return paso > 0 ? Math.ceil(valor) : Math.floor(valor);
+  return valor + paso * pasoPorciones(guia);
+}
+
+function cambiarPorciones(paso, guia) {
   if (paso === 0) {
+    porciones.guia = 'para';
     porciones.valor = porciones.modo === 'para' ? porciones.base : 1;
   } else if (porciones.modo === 'para') {
-    porciones.valor = Math.max(1, porciones.valor + paso * pasoPorciones());
+    const valor = Math.max(1, siguientePorcion(guia, paso));
+    porciones.guia = guia;
+    porciones.valor = valor;
   } else {
     const i = MULTIPLICADORES.indexOf(porciones.valor);
     porciones.valor = MULTIPLICADORES[Math.min(MULTIPLICADORES.length - 1, Math.max(0, i + paso))];
@@ -988,7 +1053,7 @@ $('#contenido').addEventListener('click', async (e) => {
   const botonPorciones = e.target.closest('[data-porciones]');
   if (botonPorciones) {
     const volver = botonPorciones.classList.contains('porciones-original');
-    cambiarPorciones(Number(botonPorciones.dataset.porciones));
+    cambiarPorciones(Number(botonPorciones.dataset.porciones), guiaDe(botonPorciones));
     // Ese botón desaparece al pulsarlo: el foco pasa al selector.
     if (volver) $('.porciones-valor')?.focus({ preventScroll: true });
     return;

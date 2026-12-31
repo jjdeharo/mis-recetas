@@ -5,8 +5,9 @@ comida:
 tipo:
   - Carnes
 para: 8 personas
+segun: 3 solomillos
 creada: 2026-12-29
-modificada: 2026-12-29
+modificada: 2026-12-31
 ---
 
 ## Ingredientes para 8 personas

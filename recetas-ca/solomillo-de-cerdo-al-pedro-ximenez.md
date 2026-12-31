@@ -1,6 +1,7 @@
 ---
 titulo: Filet de porc al Pedro Ximénez
 para: 8 persones
+segun: 3 filets
 ---
 
 ## Ingredients per a 8 persones

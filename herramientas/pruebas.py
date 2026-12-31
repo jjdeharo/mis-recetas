@@ -66,6 +66,14 @@ class PruebasConstruir(unittest.TestCase):
         receta, _ = construir.leer_receta(ruta)
         self.assertEqual(receta["para"], {"n": 3, "unidad": "personas"})
 
+    def test_segun_el_ingrediente_principal(self):
+        ruta = construir.RAIZ / "recetas" / "solomillo-de-cerdo-al-pedro-ximenez.md"
+        receta, _ = construir.leer_receta(ruta)
+        self.assertEqual(receta["segun"], {"n": 3, "unidad": "solomillos"})
+        traduccion, avisos = construir.leer_traduccion(receta)
+        self.assertEqual(traduccion["segun"], {"n": 3, "unidad": "filets"})
+        self.assertEqual(avisos, [])
+
     def test_todas_las_recetas_son_correctas(self):
         for ruta in sorted((construir.RAIZ / "recetas").glob("*.md")):
             with self.subTest(receta=ruta.name):
