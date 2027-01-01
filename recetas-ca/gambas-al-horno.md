@@ -19,7 +19,11 @@ titulo: Gambes al forn
 3. Salar-les lleugerament.
 4. Regar-les amb el brandi.
 5. Picar ben petits els alls i el julivert i repartir-los per sobre de les gambes.
+6. Escalfar l'oli en una paella o un cassó, sense deixar que arribi a fumejar.
+7. Amb molta cura, abocar l'oli calent per sobre de les gambes, amb la safata lluny dels fogons i de qualsevol flama.
+8. Enfornar-les entre 8 i 12 minuts, segons la mida de les gambes.
+9. Servir-les immediatament amb el suc de la safata.
 
 ## Comentaris
 
-Recepta incompleta: falta quan s'afegeix l'oli i el temps de forn.
+Una altra variant: escalfar l'oli amb els alls picats, sense deixar que es daurin gaire, retirar-lo del foc, incorporar-hi el julivert i abocar-ho tot sobre les gambes, regades abans amb el brandi.
